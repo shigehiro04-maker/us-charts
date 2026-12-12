@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!--kb-theme:v3--><script>(function(){var d=document.documentElement,
+m=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=m&&m[1];
+if(!t){try{t=localStorage.getItem('fdb-theme')}catch(e){}}
+if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+try{if(window.top!==window.self)d.classList.add('kb-embed')}catch(e){d.classList.add('kb-embed')}})();</script>
+<style id="kb-theme">
+:root{--kb-fg:#1f1f1e;--kb-line:#d6d5ce;--kb-hover:rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}
+/* スイッチ本体（トラック） */
+:root{--kb-trk:#e8e7e1;--kb-knob:#fff;--kb-ico:#d08a00;--kb-dim:#a9a79f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}}
+:root[data-theme="dark"]{--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}
+:root button.kb-theme.kb-theme{-webkit-appearance:none;appearance:none;position:relative;display:inline-block;box-sizing:border-box;
+width:54px;height:30px;min-width:54px;min-height:0;padding:0;border:1px solid var(--kb-line);border-radius:15px;background:var(--kb-trk);
+color:var(--kb-fg);font-size:0;line-height:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);vertical-align:middle;flex-shrink:0;
+overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+:root button.kb-theme.kb-theme:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+:root button.kb-theme.kb-theme svg{display:block;width:100%;height:100%}
+/* 両端の小さなアイコン（つまみが無い側だけ見える） */
+:root button.kb-theme.kb-theme .kb-trk{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;color:var(--kb-dim);transition:opacity .3s}
+:root button.kb-theme.kb-theme .kb-l{left:7px;opacity:0}
+:root button.kb-theme.kb-theme .kb-r{right:7px;opacity:1}
+/* つまみ */
+:root button.kb-theme.kb-theme .kb-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--kb-knob);
+color:var(--kb-ico);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transform:translateX(0);
+transition:transform .32s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+:root button.kb-theme.kb-theme:active .kb-knob{width:28px}
+:root button.kb-theme.kb-theme .kb-knob svg{position:absolute;inset:0;margin:auto;width:15px;height:15px;transition:opacity .25s,transform .35s}
+:root button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:1;transform:none}
+:root button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+/* ダーク表示中：つまみを右へ */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-l{opacity:1}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-r{opacity:0}}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-l{opacity:1}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-r{opacity:0}
+@media (prefers-reduced-motion:reduce){:root button.kb-theme.kb-theme *{transition:none!important}}
+/* 全ページ共通の置き場所：ページ右上の角 */
+:root button.kb-theme.kb-theme.kb-corner{position:absolute;top:12px;right:16px;z-index:60;margin:0;float:none}
+@media (max-width:700px){:root button.kb-theme.kb-theme.kb-corner{top:10px;right:12px}}
+/* 右上のスイッチの下に見えない「よけ」を置き、見出しの文字やボタンがスイッチと重ならないようにする */
+.kb-spacer{float:right;width:84px;height:46px;pointer-events:none}
+@media (max-width:700px){.kb-spacer{width:76px;height:44px}}
+html.kb-embed .kb-spacer{display:none}
+html.kb-embed button.kb-theme[data-kb]{display:none}
+
+</style><!--/kb-theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SK hynix Inc.（SKHY） | 株式分析ダッシュボード</title>
+<script>(function(){let t;try{t=localStorage.getItem('fdb-theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/one.css?v=202612120910">
+<!--site-icon:v3--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=3"><!--/site-icon--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--><!--mobile-fix:v1--><style id="mobile-fix">
+.mf-spacer{display:none}
+html.mf-sa .mf-spacer{display:block;height:calc(env(safe-area-inset-bottom,0px) + 110px)}
+html.mf-sa .detail .inner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}
+</style><script>(function(){try{if(window.top!==window.self)return;
+var sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var touch=matchMedia('(pointer: coarse)').matches;
+if(sa||touch)document.documentElement.classList.add('mf-sa');}catch(e){}})();</script><!--/mobile-fix--></head>
+<body><!--kb-btn--><button class="tbtn kb-theme kb-corner" id="theme" type="button" aria-label="明暗を切り替え（ライト／ダーク）" title="明暗を切り替え（ライト／ダーク）"><span class="kb-trk kb-l"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg></span><span class="kb-trk kb-r"><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span><span class="kb-knob"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span></button><div class="kb-spacer" aria-hidden="true"></div><!--/kb-btn-->
+<div class="wrap">
+<header>
+  <h1 id="h-name"></h1><span class="cd" id="h-code"></span>
+  <span class="px" id="h-px"></span><span class="chg" id="h-chg"></span>
+  <span class="meta" id="h-meta"></span>
+  <span class="sp"><button class="tbtn" id="watchbtn" hidden>☆ 監視銘柄に追加</button><a class="tbtn" href="../index.html" style="text-decoration:none">トップ</a><a class="tbtn" href="index.html" style="text-decoration:none">銘柄一覧</a></span>
+</header>
+<div class="wbox" id="wbox" hidden></div>
+<div class="valline" id="valline" hidden></div>
+<p class="biz" id="biz"></p>
+<p class="bizlink" id="bizlink" hidden></p>
+<p class="empline" id="empline" hidden></p>
+
+<section class="card" id="sigcard">
+  <div class="hero">
+    <div>
+      <div class="big" id="big"></div>
+      <div class="n1" id="notes"></div>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="quad" id="quad"></div>
+  </div>
+  <div class="sigfoot"><button class="tgl" id="sig-tgl" aria-expanded="false"><span class="tri">▾</span> 内訳・推移</button></div>
+  <div class="sigdet" id="sigdet" hidden>
+    <div><h5>テクニカルの内訳</h5><div id="partsT"></div></div>
+    <div><h5>ファンダメンタルの内訳</h5><div id="partsF"></div></div>
+    <div><h5>テクニカルスコアの推移</h5><div class="spk" id="spk"></div></div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="lcol">
+  <section class="card" id="chartcard">
+    <div class="bar">
+      <h2 style="margin:0">チャート</h2>
+      <div class="seg" id="rng"><button data-n="63">3ヶ月</button><button data-n="126" class="on">6ヶ月</button><button data-n="250">1年</button><button data-n="750">3年</button></div>
+      <div class="lg" id="lg-ind"></div>
+      <div class="lg" id="lg-vp"></div>
+      <button class="tgl" id="ch-tgl" aria-expanded="false" style="margin-left:auto"><span class="tri">▾</span> 指標を選ぶ</button>
+    </div>
+    <div id="ch-det" hidden>
+      <div id="indsel"></div>
+      <div class="lg" style="margin:4px 0 2px">
+        <label><input type="checkbox" id="cb-vp" checked>価格帯別出来高</label>
+        <label><input type="checkbox" id="cb-mk" checked>売買サイン</label>
+        <label><input type="checkbox" id="cb-lv" checked>IN・利確・損切り</label>
+      </div>
+      <div class="lg sgopt" id="sgopt"><span class="sgh">売買サイン</span><span class="sgkinds" id="sgkinds"></span></div>
+      <div class="lg sgopt" id="sgopt2"><span class="sgh">表示</span>
+        <div class="seg" id="sgstyle"><button type="button" data-st="label">ラベル（買・売）</button><button type="button" data-st="tri">大きい三角</button></div>
+        <label><input type="checkbox" id="sgvl">縦線も引く</label>
+        <button type="button" class="sgbtn" id="sgdef">既定に戻す</button><button type="button" class="sgbtn" id="sgnone">すべて外す</button>
+      </div>
+      <div class="lvbar" id="lvbar"></div>
+    </div>
+    <div id="chart"></div>
+  </section>
+  <section class="card" id="bscard"><div class="bsgrid"><div class="fp" id="fp-bs"></div><div class="fp" id="fp-holders"></div></div></section>
+  </div>
+
+  <div class="rcol">
+  <section class="card" id="jkcard">
+    <h2><span style="white-space:nowrap">需給</span> <span class="hint" id="jk-hint"></span><a class="jklink" id="jk-link" href="#">空売りの内訳 ›</a></h2>
+    <div class="jkg" id="jkg"></div>
+    <div class="jkf" id="jkf"></div>
+  </section>
+  <section class="card" id="fundcard">
+    <h2>ファンダメンタル <span class="hint" id="f-hint"></span></h2>
+    <div class="jcards" id="jcards"></div>
+    <div class="fgrid" id="fgrid"><div class="fp" id="fp-annual"></div><div class="fp" id="fp-cf"></div><div class="fp" id="fp-q"></div><div class="fp" id="fp-div"></div></div>
+    <div class="meta" id="fmeta"></div>
+  </section>
+  </div>
+</div>
+<section class="card" id="ancard" hidden>
+  <h2><span style="white-space:nowrap">アナリスト予想</span> <span class="hint" id="an-hint"></span><a class="jklink" id="an-link" href="../fundamentals.html#analyst">アナリスト予想ランキング ›</a></h2>
+  <div class="angrid"><div id="an-t"></div><div id="an-b"></div><div class="ancs" id="an-cw"><div id="an-cs"></div><div id="an-ct"></div></div><div id="an-c"></div></div>
+  <div class="anfoot"><button class="tgl" id="an-tgl" aria-expanded="false"><span class="tri">▾</span> <span class="pc">アナリストごとの目標株価・投資判断</span><span class="sp">業績予想・決算サプライズ・アナリスト別</span></button></div>
+  <div id="an-det" hidden><div id="an-u"></div></div>
+</section>
+<section class="card" id="cocard" hidden>
+  <h2><span style="white-space:nowrap">同業他社・関連企業</span> <span class="hint" id="co-hint"></span></h2>
+  <div class="cogrid"><div id="co-peer"></div><div id="co-rel"></div></div>
+</section>
+<footer><span></span><span id="gen"></span></footer>
+</div>
+<div id="tip"></div>
+<script src="assets/watch.js"></script>
+<script>const DATA={"info":{"code":"SKHY","name":"SK hynix Inc.","market":"NASDAQ","sector":"情報技術","date":"2026-12-11","price":128.85,"chg":4.22999999999999,"chgp":3.394318728935957,"biz":"韓国のSKハイニックス。DRAM・NANDなどのメモリー半導体大手で、AI向けHBMで先行。","url":"https://www.skhynix.com","fdate":"2025-12-31"},"px":{"show":750,"d":["2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11"],"o":[170,152.6,168.1,181.8,165.9,152.1,163.4,161.8,162.2,170.7,163.9,159.7,135.9,129.9,136.5,159.9,139.9,150.2,150.2,139,143.5,135,139.2,150.7,154.1,169.3,172.6,161.8,162.8,162.1,167.1,157.4,159.9,158.6,163.9,159.2,160.8,161.5,159.8,160.8,164.6,184.7,188.1,189.4,192.9,174.9,179.2,180.3,182,184.9,188.3,187.1,191.6,185.6,189.4,185.8,185.1,186.2,185.5,194.2,193.6,191.8,178.3,176.4,172.8,164.3,152,150.6,137.9,141.3,143.2,137.6,145.4,137,136.6,140.6,146.4,157.8,163.4,150.5,154.3,151.9,146.4,133.3,129.1,126.9,131,139.6,134.2,134,124.7,123.5,125.3,128.2,117.6,127.1,119,104.2,116.7,126.7,132.7,132.7,135.5,131.9,125.8,127.6,127.8,130.5,124.5],"h":[177,162.3,194.8,187.9,168.2,167.4,163.4,173.2,170.1,177.9,164.2,159.7,136.5,137.2,150.4,162.7,144.2,155.5,155.9,147.2,143.7,139.1,141.9,155.2,168.5,171.6,178.4,163.9,163.8,166.4,167.5,157.6,161.2,161.2,164.7,163.6,165.1,164,165.5,164.6,177.7,189.8,199.9,193.6,192.9,179.9,181.3,180.7,185.3,192,190.2,196.5,193.1,188.9,192.8,186.7,188.4,187.7,193.8,195.5,196,191.8,181.1,177.2,173.3,164.5,157.3,152.4,146.4,141.5,148,142.4,146,139.3,138.5,143.5,146.9,166.1,164.8,153.5,156.1,154.1,151.8,134.1,133.4,135.6,135.2,145.8,139.6,135.8,126,123.6,125.5,131.6,117.9,128.1,119.4,111.2,120,130.5,134.7,136.1,142.2,135.1,126.8,129.6,134,133.7,129.1],"l":[166.2,151.3,165.5,166.5,151.4,145.6,149.7,160.5,162,167,153.1,139,128.3,124.8,134.5,143.5,134.6,146.7,149.8,137.7,133.8,134.3,137.3,147.3,153.4,163.8,169.6,154.5,155.6,160.1,162.6,151.5,156.2,157.6,158.6,158,160.5,158.5,158.7,157.7,164.6,184,187.5,187.2,187,174.6,172.2,172.8,181.3,182.8,185.9,186.4,186.1,184.7,187.8,179.3,183.1,183.9,182.7,191.4,190.4,180.9,176.7,167.2,168.8,161.3,151.9,147.1,137.8,136.2,141.3,137.1,139.9,130.8,135.2,139.2,143.9,156.5,159,145.3,146.3,149.8,141.2,122.2,124.8,125.8,127.4,137.5,134,129.2,120.5,117.4,119.9,118.5,102.5,120.8,110.9,101.9,112.7,125.6,130,130.6,134.6,128.5,123.6,125.6,127.8,124.5,123.4],"c":[168,152.3,193.9,176.5,152.3,154,151.2,171.9,165.3,169.5,154.6,143,130.2,126.8,149,143.7,142.7,154.4,151,143.5,137.9,135.3,141.7,154.4,165.7,166.3,171.4,155.6,156.2,163.1,163.4,155.4,159.5,158,161.6,161,164.6,160.8,165,163.7,177,185.6,198.6,188.3,190.1,175.6,174.8,174.9,183,187.5,188.9,195.4,189.3,186.4,191.6,181.9,186.7,184.2,193.5,195.1,195,182.6,178.2,170.5,169,162.2,157.1,147.6,146.1,136.5,142.9,139.8,143.2,131.7,137,142.6,145.4,164.7,162.1,149.2,147.7,150.8,143.1,123.9,127.3,134.4,129.7,142.2,137.7,131.8,122.2,122.6,122.5,119.2,103.6,124.3,112,111.1,119.5,127.5,134,131.4,140.4,132.3,124.7,127.8,133.8,124.6,128.8],"v":[107674700,57284300,72647700,76307700,56250500,73978300,37817500,38925600,27122800,36234900,26255500,50747400,51088300,65810000,52881200,46065100,29619600,34369800,19977000,22257500,34377400,17486200,17091000,25793200,32480200,20684800,24223300,22821900,33980100,21693000,15475700,16711100,12287300,10327400,13394000,11712000,12183300,10875700,11261900,14757700,20803200,23156300,30460300,22099400,14934600,20965200,14158600,15889400,16880700,71104200,20475200,18693800,13960700,9582400,13710500,16342100,13140600,11066900,17483700,15606600,12266200,21911600,20918200,22531100,12087400,14724500,22199300,23746500,34072700,29664000,19608000,15769600,14058800,24312600,16311700,17139300,26667700,49982100,22835000,33268000,21461600,14927600,21232400,52949700,27987600,23137700,15796500,20898200,15154700,16415200,21371800,16653400,12449500,24752600,39865300,35954300,21747600,24188800,17538700,28531900,22122700,18720200,17929800,18705900,13538000,13225500,19138500,16630000,17059605]},"fy":[{"fy":"2022-12","sales":33677418346.561142,"op":5139299116.633134,"ni":1682724929.0916638,"opm":15.26,"ocf":11155359990.65427,"fcf":-3749794417.8790903,"eqr":60.91,"roe":3.5240847998908738,"per":null},{"fy":"2023-12","sales":24729404986.146317,"op":-5834330717.622027,"ni":-6877460019.08578,"opm":-23.59,"ocf":3228896574.7123175,"fcf":-3397553982.0054145,"eqr":53.33,"roe":-17.031211612303576,"per":null},{"fy":"2024-12","sales":49958083174.423355,"op":17711585559.59313,"ni":14935192070.427599,"opm":35.45,"ocf":22487970036.172325,"fcf":9912107663.112206,"eqr":61.66,"roe":26.776417061441048,"per":null},{"fy":"2025-12","sales":73319906977.54979,"op":35628218030.442535,"ni":32392648851.674667,"opm":48.59,"ocf":40282517475.98201,"fcf":18712713154.42917,"eqr":68.43,"roe":35.61288427185269,"per":null}],"extra":{"mcap":5675.23910347,"ev_ebitda":11.3530229175579,"fscore":8.0,"payout":38.615759783379545,"beta":null,"cagr":29.6,"dy":0.22,"roe":35.61288427185269,"opm":48.59,"eqr":68.43,"per":17.52,"pbr":6.24,"sec_per":25.65,"sec_pbr":2.7,"sec_roe":13.53705074012583,"sec_opm":11.24,"sec_eqr":56.01,"rank":"4.0","nsec":"777"},"kb":{"annual":[{"fy":"22/12期","fyEnd":"2022-12-31","fc":null,"disc":null,"rev":33677.418,"op":5139.299,"odp":3021.035,"ni":1682.725,"opm":0.1526037120779271,"ocf":11155.36,"icf":-13497.473,"fcf":2129.706,"cash":4837.085,"frcf":-2342.1129999999994,"dps":1.84488384948288,"payout":7.539838679827268,"eps":0.24468479072620491},{"fy":"23/12期","fyEnd":"2023-12-31","fc":null,"disc":null,"rev":24729.405,"op":-5834.331,"odp":-8798.551,"ni":-6877.46,"opm":-0.23592686520359063,"ocf":3228.897,"icf":-5535.768,"fcf":4299.603,"cash":6796.13,"frcf":-2306.871,"dps":0.9054710118172269,"payout":null,"eps":-0.9995698236822511},{"fy":"24/12期","fyEnd":"2024-12-31","fc":null,"disc":null,"rev":49958.083,"op":17711.586,"odp":18027.088,"ni":14935.192,"opm":0.3545289357880285,"ocf":22487.97,"icf":-13588.713,"fcf":-6569.16,"cash":10718.486,"frcf":8899.257000000001,"dps":0.9051075318813423,"payout":0.41738838229152164,"eps":2.1685019762940527},{"fy":"25/12期","fyEnd":"2025-12-31","fc":null,"disc":null,"rev":73319.907,"op":35628.218,"odp":38088.072,"ni":32392.649,"opm":0.48592830320965896,"ocf":40282.517,"icf":-36268.181,"fcf":-1090.585,"cash":26519.478,"frcf":4014.336000000003,"dps":1.808249434308745,"payout":0.38615759783379544,"eps":4.682672164039684}],"fc":null,"quarters":[{"fy":"25/09","fyEnd":"2025-09-30","perEnd":"2025-09-30","perSt":null,"rev":18452.44,"op":8591.432,"odp":11162.84,"ni":9506.023,"opm":0.46559869589062486},{"fy":"25/12","fyEnd":"2025-12-31","perEnd":"2025-12-31","perSt":null,"rev":24775.394,"op":14467.931,"odp":13323.556,"ni":11486.889,"opm":0.5839637101230358},{"fy":"26/03","fyEnd":"2026-03-31","perEnd":"2026-03-31","perSt":null,"rev":39681.116,"op":28385.763,"odp":38957.002,"ni":30438.559,"opm":0.7153468919573733},{"fy":"26/06","fyEnd":"2026-06-30","perEnd":"2026-06-30","perSt":null,"rev":59864.561,"op":45693.57,"odp":92612.178,"ni":70809.33,"opm":0.7632824702414505},{"fy":"26/09","fyEnd":"2026-09-30","perEnd":"2026-09-30","perSt":null,"rev":78956.871,"op":62894.873,"odp":38271.433,"ni":29837.953,"opm":0.7965725110864639}],"odpName":"税引前利益","holders":{"asof":"2026-09-30","filed":"2026-09-30","issued":7051733240.0,"treasury":0,"holders":[["Van Eck Associates Corporation",22432169,0.0032],["Blackrock Inc.",13010177,0.0018],["Morgan Stanley",10652586,0.0015],["Price (T.Rowe) Associates Inc",10501528,0.0015],["Dragoneer Investment Group, LLC",10000000,0.0014000000000000002],["Coatue Management LLC",9498822,0.0013],["Capital International Investors",7457252,0.0011],["FMR, LLC",7224892,0.001],["UBS Group AG",5848927,0.0008],["Bank of America Corporation",5182214,0.0007000000000000001]]},"bs":[{"fy":"22/12","fyEnd":"2022-12-31","std":"US","ta":78395.371,"tl":30627.841,"na":47767.529,"noCA":false,"cash":4837.085,"recv":3914.092,"inv":11822.688,"oca":1112.16,"ppe":46799.938,"onca":9909.408,"pay":1650.022,"ocl":13326.692,"ncl":15651.127,"eq":47749.275,"oeq":18.254},{"fy":"23/12","fyEnd":"2023-12-31","std":"US","ta":75722.595,"tl":35341.49,"na":40381.105,"noCA":false,"cash":6796.13,"recv":4981.451,"inv":10174.313,"oca":1043.42,"ppe":41812.04,"onca":10915.241,"pay":1392.89,"ocl":14462.42,"ncl":19486.18,"eq":40381.105,"oeq":0.0},{"fy":"24/12","fyEnd":"2024-12-31","std":"US","ta":90458.812,"tl":34672.11,"na":55786.701,"noCA":false,"cash":10718.486,"recv":9825.888,"inv":10048.482,"oca":1316.461,"ppe":47279.822,"onca":11269.673,"pay":1718.791,"ocl":17123.481,"ncl":15829.838,"eq":55777.411,"oeq":9.29},{"fy":"25/12","fyEnd":"2025-12-31","std":"US","ta":132914.453,"tl":41843.143,"na":91071.31,"noCA":false,"cash":26519.478,"recv":13735.465,"inv":10784.69,"oca":1382.742,"ppe":60257.336,"onca":20234.742,"pay":2149.826,"ocl":26061.379,"ncl":13631.938,"eq":90957.667,"oeq":113.643}]},"srow":{"c":"SKHY","n":"SK hynix Inc.","m":"NASDAQ","s":"情報技術","d":"2026-12-11","p":128.85,"chg":3.39,"ts":-49,"tt":-27,"to":-9,"lv":{"atr":9.51,"atrp":7.4,"mode":"wait","trig":153.86,"trigB":17,"t1":141.84,"t1B":49,"t2":153.86,"t2B":17,"trail":105.07,"trailB":4,"hot":0},"tc":[null,-1,-0.46,-0.27,0.12,0.07,-0.24,-0.19],"tr":[1.8,-16.3,null,0,1.31,0,-1,1,48.7,62,45,0.77,null,null,93.1],"te":[],"hp0":103.57,"hpk":0.0918919,"hp":[913,928,999,933,901,958,853,904,877,979,996,995,860,813,728,712,638,582,479,463,358,428,394,432,306,364,425,455,665,637,497,480,514,430,221,259,335,284,421,372,307,203,207,206,170,0,225,92,82,173,260,331,303,401,313,230,263,329,229,275],"hs":[-45,-43,-41,-40,-40,-44,-39,-42,-40,-45,-41,-42,-37,-42,-38,-41,-39,-38,-41,-45,-57,-57,-57,-56,-54,-57,-57,-56,-45,-47,-56,-59,-59,-60,-61,-62,-62,-59,-56,-53,-52,-54,-54,-56,-55,-57,-57,-59,-64,-62,-57,-53,-55,-52,-52,-55,-57,-53,-54,-49],"fs":10,"fc":[-0.42,1,1,0.5,0.78,0.55],"fr":[17.5,6.24,3,"実績PER",35.6,5,48.6,46.8,29.6,5,68.4,4,8,3.3,0.22,0,11.4],"ff":[],"fp":"2025-12-31","dv":71.6,"mc":915813},"smeta":{"tw":{"hi52":0.25,"lv":0.25,"ma":0.15,"ichi":0.1,"macd":0.05,"rsi":0.05,"bb":0.05,"vol":0.1},"fw":{"val":0.55,"prof":0.1,"grow":0.05,"safe":0.1,"fs":0.1,"cash":0.1},"levels":{"t":[40,15,-15,-30],"f":[45,20,-5,-20],"tr":[50,20,-20,-50],"os":[70,35,-35,-70],"ad":[60,40,-40,-60]},"names":["良好","やや良好","中立","弱い","避ける"]},"jk":{"score":45.0,"ratio":null,"buy":null,"sell":null,"dbuy":null,"dsell":null,"days":null,"pl":null,"lend":null,"short":null,"sp":null,"si":38699064.0,"sic":10.7,"dtc":1.6,"inst":2.8,"ins":0.0,"judge":"中立","memo":"空売りが増えた","asof":"2026-11-13","flag":"","kind":""},"val":null,"shape":{"r":4,"k":4,"name":"下げ止まった？","s":-37.5,"q":14.4},"an":{"target":{"mean":246.14285,"median":245.0,"high":400.0,"low":129.0},"n":14,"rec_mean":1.46667,"rec":[["0m",5,9,1,0,0],["-1m",6,9,0,0,0],["-2m",5,9,1,0,0],["-3m",5,8,1,0,0]],"cur":"USD","cur_rev":"KRW","est":{"0q":{"end":"2026-12-31","eps":8.68396,"eps_lo":8.21087,"eps_hi":8.961,"eps_n":3,"eps_ya":null,"eps_g":null,"rev":130035175130000,"rev_lo":124000000000000,"rev_hi":151041000000000,"rev_n":29,"rev_ya":32826654000000,"rev_g":296.1,"t":[8.68396,8.95596,7.33279,7.30546,7.18285],"up7":0,"up30":3,"dn7":1,"dn30":0},"+1q":{"end":"2027-03-31","eps":8.69861,"eps_lo":8.05922,"eps_hi":9.338,"eps_n":2,"eps_ya":null,"eps_g":null,"rev":131920673640000,"rev_lo":110060000000000,"rev_hi":158163000000000,"rev_n":29,"rev_ya":52576287000000,"rev_g":150.9,"t":[8.69861,7.1332,7.1332,7.83127,8.606],"up7":1,"up30":1,"dn7":0,"dn30":0},"0y":{"end":"2026-12-31","eps":26.6371,"eps_lo":25.443,"eps_hi":27.265,"eps_n":5,"eps_ya":null,"eps_g":null,"rev":365816359890000,"rev_lo":346771718780000,"rev_hi":387551000000000,"rev_n":38,"rev_ya":97146675000000,"rev_g":276.6,"t":[26.6371,26.6709,27.25959,26.59979,26.34113],"up7":0,"up30":3,"dn7":1,"dn30":2},"+1y":{"end":"2027-12-31","eps":40.44346,"eps_lo":33.29429,"eps_hi":48.567,"eps_n":5,"eps_ya":26.6371,"eps_g":51.8,"rev":582518991290000,"rev_lo":472174000000000,"rev_hi":738334000000000,"rev_n":46,"rev_ya":365816359890000,"rev_g":59.2,"t":[40.44346,41.36746,35.19698,33.98598,33.80119],"up7":0,"up30":5,"dn7":1,"dn30":0}},"hist":[["2026-06-30",4.87,90.61569,1760.7],["2026-09-30",6.49853,4.07355,-37.3]],"ud":[["2026-10-28","RBC Capital","Outperform","Outperform","reit",200.0,200.0],["2026-10-28","Rosenblatt","Buy","Buy","main",320.0,400.0],["2026-10-28","Cantor Fitzgerald","Overweight","Overweight","reit",250.0,250.0],["2026-10-28","Needham","Buy","Buy","main",220.0,235.0],["2026-10-26","Cantor Fitzgerald","Overweight","Overweight","main",300.0,250.0],["2026-09-10","JP Morgan","","Overweight","init",null,245.0],["2026-08-24","Needham","Buy","Buy","main",200.0,220.0],["2026-08-04","Wolfe Research","","Outperform","init",null,200.0],["2026-08-04","RBC Capital","","Outperform","init",null,200.0],["2026-08-04","Cantor Fitzgerald","","Overweight","init",null,300.0],["2026-08-04","Rosenblatt","","Buy","init",null,320.0],["2026-08-04","Needham","","Buy","init",null,200.0],["2026-08-04","William Blair","","Outperform","init",null,null],["2026-08-04","Stifel","","Buy","init",null,240.0],["2026-07-30","Barclays","Overweight","Overweight","main",330.0,300.0],["2026-07-30","UBS","","Buy","init",null,204.0],["2026-07-14","Barclays","","Overweight","init",null,330.0]],"fetched":"2026-12-09","pc":"USD"},"co":{"cur":"ドル","ind":"Semiconductors","emp":{"emp":47639.0},"peers":[["SKHY","SK hynix Inc.",5675.2,17.5,6.24,35.6,48.6,0.2,null],["MU","Micron Technology, Inc.",8588.6,10.1,6.21,61.4,74.6,0.1,null],["RMBS","Rambus, Inc.",88.6,38.4,6.49,16.9,36.8,0,null],["AMD","Advanced Micro Devices, Inc.",6955.9,160.5,11.04,6.9,10.7,0,null],["QCOM","QUALCOMM Incorporated",1665.5,12.2,5.48,44.8,20.1,2.3,null]],"rel":[],"rec":[]},"gen":"2026-12-12 09:13"};</script>
+<script src="assets/one.js?v=202612120910"></script>
+<!--mobile-fix-spacer--><div class="mf-spacer" aria-hidden="true"></div><!--/mobile-fix-spacer--></body>
+</html>
