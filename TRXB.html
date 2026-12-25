@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><!--chart-page:v1 明暗の切り替え・携帯の余白はこのページ自身が持つ（unify_theme_button.py・add_mobile_fix.py は触らない）-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRXB TRex Bio, Inc.｜チャート</title>
+<script>(function(){var q=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=q&&q[1];if(!t)try{t=localStorage.getItem('fdb-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var F=false,f=function(){var c=document.documentElement.classList;c.toggle('m',F||innerWidth<=860);c.toggle('fr',F&&innerWidth>500);};f();addEventListener('resize',f);})();</script>
+<link rel="stylesheet" href="assets/chart.css?v=5fe5bac3"><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head><body>
+<div id="app">
+<header id="top">
+  <a id="home" href="./list.html" title="一覧へ" aria-label="一覧へ"><svg class="i" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <h1 id="ttl"><b>TRXB</b> TRex Bio, Inc.</h1>
+  <div class="sep"></div><div class="seg" id="tf"></div><button id="tfb"></button><div class="sep"></div>
+  <button id="ctb">ローソク足</button><button id="inb">指標</button><button class="gb" data-g="tr"></button><button class="gb" data-g="os"></button><button class="gb" data-g="sg"></button><button id="lnb">線</button>
+  <div class="sep w"></div><button id="lgb" class="w" title="値動きを比率でそろえた目盛り">対数</button>
+  <div class="sp"></div>
+  <button id="shot" class="w" title="チャートを画像で保存"><svg class="i" viewBox="0 0 20 20"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9H3z"/><circle cx="10" cy="10.7" r="2.8"/></svg></button>
+  <button id="thmb" title="明暗の切り替え" aria-label="明暗の切り替え"><svg class="i" viewBox="0 0 20 20"><path d="M16 11.8A6.6 6.6 0 0 1 8.2 4a6.6 6.6 0 1 0 7.8 7.8z"/></svg></button>
+  <a class="dash" href="./one/TRXB.html" target="_top" title="シグナル・チャート・ファンダを1画面で">分析ダッシュボード</a><button id="sdb" title="銘柄の情報の表示／非表示" aria-label="銘柄の情報の表示／非表示"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M12.5 4v12"/></svg></button>
+</header>
+<nav id="tool" aria-label="線を引く">
+  <button data-t="cur" class="on" title="カーソル"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
+  <button data-t="line" title="トレンドライン（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M5 15L15 5"/><circle cx="4" cy="16" r="1.5"/><circle cx="16" cy="4" r="1.5"/></svg></button>
+  <button data-t="hl" title="水平線（1点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M2.5 10h5M12.5 10h5"/><circle cx="10" cy="10" r="1.8"/></svg></button>
+  <button data-t="fib" title="フィボナッチ（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14"/></svg></button>
+  <button data-t="ms" title="ものさし（2点の値幅と率）"><svg class="i" viewBox="0 0 20 20"><path d="M3 13.5L13.5 3 17 6.5 6.5 17zM6 10.5l1.7 1.7M8.5 8l1.7 1.7M11 5.5l1.7 1.7"/></svg></button>
+  <hr>
+  <button id="und" title="最後に引いた線を消す"><svg class="i" viewBox="0 0 20 20"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 0 1 0 9H8"/></svg></button>
+  <button id="clr" title="この銘柄の線をすべて消す"><svg class="i" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10.5h7.6L14.5 6"/></svg></button>
+</nav>
+<main id="main">
+  <div id="cw"><canvas id="cv"></canvas><div id="leg"></div><div id="hint" hidden></div><div id="msg">読み込み中…</div></div>
+  <div id="bot"><div class="seg" id="rg"></div><div class="st" id="st"></div></div>
+</main>
+<aside id="side" aria-label="銘柄の情報"><button id="sdx" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div id="det"></div><div class="st" id="state"></div><section class="biz" aria-label="会社概要"><p>自己免疫・炎症疾患の生物製剤を開発する会社。</p><a href="https://trex.bio" target="_blank" rel="noopener noreferrer"><b>公式サイト ↗</b><span>trex.bio</span></a></section><p id="dn"></p></aside>
+</div>
+<div class="pop" id="inp" hidden><div class="ih"><div class="it" id="itab"></div><button id="icl" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="is" id="iss"><div class="it" id="ist"><button data-st="label">札</button><button data-st="tri">三角</button></div><label><input type="checkbox" id="ivl">縦線も引く</label></div>
+<div class="is" id="ivs"><div class="it" id="ivm"><button data-m="v">出来高</button><button data-m="a">売買代金</button></div></div>
+<div id="ili"></div><details><summary>表示中の指標の計算方法</summary><div id="ino"></div></details>
+<div class="ifo"><button id="idf">初期設定に戻す</button><button id="iof">すべて外す</button></div></div><div class="pop" id="ctp" hidden></div><div class="pop" id="lnp" hidden></div><div class="pop" id="tfp" hidden></div>
+<script>
+const CODE="TRXB",INFO={"nm": "TRex Bio, Inc.", "mk": "NASDAQ", "sc": "ヘルスケア"},US=true,KEY=US?"usChart":"kabuChart";
+const RAW=[["2026-10-09",13.5,15.5,13.5,14.0,1257000],["2026-10-12",14.19,14.36,13.75,14.03,189000],["2026-10-13",13.95,14.08,13.47,13.6,121900],["2026-10-14",13.41,14.05,13.21,13.5,398800],["2026-10-15",13.5,14.35,13.5,14.16,88700],["2026-10-16",14.17,14.4,13.55,14.01,81900],["2026-10-19",14.28,15.4,13.94,14.8,113500],["2026-10-20",14.8,15.01,14.22,14.44,64200],["2026-10-21",14.59,16.56,14.1,15.24,88600],["2026-10-22",15.45,16.21,15.0,15.5,67500],["2026-10-23",15.39,15.5,13.51,13.81,81200],["2026-10-26",13.8,14.64,13.56,13.87,55000],["2026-10-27",14.0,14.14,13.69,13.79,42900],["2026-10-28",13.94,14.49,13.36,14.43,79600],["2026-10-29",14.15,14.31,13.42,13.52,33600],["2026-10-30",13.66,13.86,13.1,13.74,39200],["2026-11-02",13.61,13.92,13.1,13.64,54900],["2026-11-03",13.57,14.05,13.33,13.73,146200],["2026-11-04",13.88,14.09,12.5,13.55,122100],["2026-11-05",13.55,13.55,12.51,12.99,170200],["2026-11-06",13.21,14.2,12.51,13.26,150200],["2026-11-09",13.38,14.25,13.04,13.59,177600],["2026-11-10",13.37,14.0,12.82,13.13,82500],["2026-11-11",13.05,14.48,12.6,14.25,107900],["2026-11-12",14.01,14.2,13.41,14.1,45600],["2026-11-13",14.1,14.1,13.32,13.67,62700],["2026-11-16",13.94,13.94,10.76,10.77,123200],["2026-11-17",10.77,11.11,9.61,10.0,270800],["2026-11-18",10.01,11.24,9.06,9.39,261000],["2026-11-19",9.3,10.1,9.3,9.72,190300],["2026-11-20",9.83,11.0,9.55,10.32,93000],["2026-11-23",10.44,11.18,10.06,10.8,159800],["2026-11-24",11.15,11.15,8.83,9.9,263500],["2026-11-25",10.01,10.31,8.65,10.29,131300],["2026-11-27",10.29,11.32,9.89,10.32,14000],["2026-11-30",10.71,13.26,10.53,12.94,131100],["2026-12-01",12.83,15.0,12.8,14.79,155900],["2026-12-02",14.51,16.5,14.51,16.09,277900],["2026-12-03",15.84,18.59,15.72,17.31,112300],["2026-12-04",17.12,18.97,16.11,17.0,267000],["2026-12-07",17.0,18.58,15.7,18.2,160400],["2026-12-08",18.2,20.6,16.38,20.27,86300],["2026-12-09",20.14,20.29,18.07,19.85,99800],["2026-12-10",19.02,21.64,18.34,20.47,134000],["2026-12-11",20.25,20.9,15.85,18.31,1066300],["2026-12-14",18.08,20.42,18.08,19.95,114200],["2026-12-15",20.62,24.32,19.81,21.0,265300],["2026-12-16",21.0,21.83,19.74,20.83,256500],["2026-12-17",20.84,24.41,20.63,22.43,305300],["2026-12-18",22.7,23.86,22.0,23.46,874700],["2026-12-21",23.08,23.84,20.33,21.31,187300],["2026-12-22",20.96,21.86,20.34,21.12,87000],["2026-12-23",20.6,21.49,20.0,21.34,49300],["2026-12-24",21.24,22.15,20.54,20.75,24700]];
+const DATANOTE="";
+</script>
+<script src="intra/TRXB.js?v=20261224490"></script>
+<script src="assets/chart.js?v=9ffa5aa9"></script></body></html>

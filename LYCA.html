@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><!--chart-page:v1 明暗の切り替え・携帯の余白はこのページ自身が持つ（unify_theme_button.py・add_mobile_fix.py は触らない）-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LYCA Lycia Therapeutics, Inc.｜チャート</title>
+<script>(function(){var q=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=q&&q[1];if(!t)try{t=localStorage.getItem('fdb-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var F=false,f=function(){var c=document.documentElement.classList;c.toggle('m',F||innerWidth<=860);c.toggle('fr',F&&innerWidth>500);};f();addEventListener('resize',f);})();</script>
+<link rel="stylesheet" href="assets/chart.css?v=5fe5bac3"><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head><body>
+<div id="app">
+<header id="top">
+  <a id="home" href="./list.html" title="一覧へ" aria-label="一覧へ"><svg class="i" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <h1 id="ttl"><b>LYCA</b> Lycia Therapeutics, Inc.</h1>
+  <div class="sep"></div><div class="seg" id="tf"></div><button id="tfb"></button><div class="sep"></div>
+  <button id="ctb">ローソク足</button><button id="inb">指標</button><button class="gb" data-g="tr"></button><button class="gb" data-g="os"></button><button class="gb" data-g="sg"></button><button id="lnb">線</button>
+  <div class="sep w"></div><button id="lgb" class="w" title="値動きを比率でそろえた目盛り">対数</button>
+  <div class="sp"></div>
+  <button id="shot" class="w" title="チャートを画像で保存"><svg class="i" viewBox="0 0 20 20"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9H3z"/><circle cx="10" cy="10.7" r="2.8"/></svg></button>
+  <button id="thmb" title="明暗の切り替え" aria-label="明暗の切り替え"><svg class="i" viewBox="0 0 20 20"><path d="M16 11.8A6.6 6.6 0 0 1 8.2 4a6.6 6.6 0 1 0 7.8 7.8z"/></svg></button>
+  <a class="dash" href="./one/LYCA.html" target="_top" title="シグナル・チャート・ファンダを1画面で">分析ダッシュボード</a><button id="sdb" title="銘柄の情報の表示／非表示" aria-label="銘柄の情報の表示／非表示"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M12.5 4v12"/></svg></button>
+</header>
+<nav id="tool" aria-label="線を引く">
+  <button data-t="cur" class="on" title="カーソル"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
+  <button data-t="line" title="トレンドライン（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M5 15L15 5"/><circle cx="4" cy="16" r="1.5"/><circle cx="16" cy="4" r="1.5"/></svg></button>
+  <button data-t="hl" title="水平線（1点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M2.5 10h5M12.5 10h5"/><circle cx="10" cy="10" r="1.8"/></svg></button>
+  <button data-t="fib" title="フィボナッチ（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14"/></svg></button>
+  <button data-t="ms" title="ものさし（2点の値幅と率）"><svg class="i" viewBox="0 0 20 20"><path d="M3 13.5L13.5 3 17 6.5 6.5 17zM6 10.5l1.7 1.7M8.5 8l1.7 1.7M11 5.5l1.7 1.7"/></svg></button>
+  <hr>
+  <button id="und" title="最後に引いた線を消す"><svg class="i" viewBox="0 0 20 20"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 0 1 0 9H8"/></svg></button>
+  <button id="clr" title="この銘柄の線をすべて消す"><svg class="i" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10.5h7.6L14.5 6"/></svg></button>
+</nav>
+<main id="main">
+  <div id="cw"><canvas id="cv"></canvas><div id="leg"></div><div id="hint" hidden></div><div id="msg">読み込み中…</div></div>
+  <div id="bot"><div class="seg" id="rg"></div><div class="st" id="st"></div></div>
+</main>
+<aside id="side" aria-label="銘柄の情報"><button id="sdx" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div id="det"></div><div class="st" id="state"></div><section class="biz" aria-label="会社概要"><p>病気の原因となる細胞外タンパク質を分解する薬を開発するバイオ企業。</p><a href="https://lyciatx.com" target="_blank" rel="noopener noreferrer"><b>公式サイト ↗</b><span>lyciatx.com</span></a></section><p id="dn"></p></aside>
+</div>
+<div class="pop" id="inp" hidden><div class="ih"><div class="it" id="itab"></div><button id="icl" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="is" id="iss"><div class="it" id="ist"><button data-st="label">札</button><button data-st="tri">三角</button></div><label><input type="checkbox" id="ivl">縦線も引く</label></div>
+<div class="is" id="ivs"><div class="it" id="ivm"><button data-m="v">出来高</button><button data-m="a">売買代金</button></div></div>
+<div id="ili"></div><details><summary>表示中の指標の計算方法</summary><div id="ino"></div></details>
+<div class="ifo"><button id="idf">初期設定に戻す</button><button id="iof">すべて外す</button></div></div><div class="pop" id="ctp" hidden></div><div class="pop" id="lnp" hidden></div><div class="pop" id="tfp" hidden></div>
+<script>
+const CODE="LYCA",INFO={"nm": "Lycia Therapeutics, Inc.", "mk": "NASDAQ", "sc": "ヘルスケア"},US=true,KEY=US?"usChart":"kabuChart";
+const RAW=[["2026-10-23",28.55,36.49,22.19,30.0,2284000],["2026-10-26",23.73,30.91,23.73,28.85,965500],["2026-10-27",26.51,28.0,24.63,26.11,426800],["2026-10-28",26.48,26.48,24.03,25.05,433100],["2026-10-29",25.25,27.83,24.51,27.73,173100],["2026-10-30",27.17,27.59,25.66,26.4,202400],["2026-11-02",27.14,27.66,26.01,27.18,270600],["2026-11-03",26.7,28.03,26.7,27.6,195300],["2026-11-04",27.48,28.92,26.42,28.92,302700],["2026-11-05",29.16,29.34,27.94,28.8,189800],["2026-11-06",28.91,31.18,28.91,30.5,370000],["2026-11-09",30.18,30.68,28.77,30.36,184500],["2026-11-10",30.36,31.57,29.84,31.3,239500],["2026-11-11",31.5,33.56,31.01,31.44,329600],["2026-11-12",32.0,33.44,30.9,32.83,496100],["2026-11-13",32.83,33.0,31.2,31.2,189500],["2026-11-16",31.04,32.4,28.18,28.61,250900],["2026-11-17",28.62,31.78,28.62,30.92,496200],["2026-11-18",30.6,32.85,30.45,31.35,383600],["2026-11-19",31.34,32.87,30.71,31.77,281800],["2026-11-20",31.86,34.59,31.01,33.07,422100],["2026-11-23",33.12,34.07,32.0,32.66,366800],["2026-11-24",32.66,33.1,27.79,31.05,473800],["2026-11-25",31.05,32.96,29.55,31.56,112900],["2026-11-27",31.65,32.87,31.65,32.31,45000],["2026-11-30",32.93,35.88,32.84,34.63,540100],["2026-12-01",34.67,35.59,32.94,34.16,341800],["2026-12-02",34.22,38.78,34.12,37.81,572500],["2026-12-03",37.08,45.33,36.75,42.96,542400],["2026-12-04",43.04,44.52,42.21,42.63,363700],["2026-12-07",43.09,43.92,38.19,42.59,354200],["2026-12-08",43.19,43.83,37.28,39.82,418100],["2026-12-09",39.67,40.04,38.46,38.8,260600],["2026-12-10",38.1,41.91,36.68,40.81,294600],["2026-12-11",41.06,43.4,40.06,43.19,3541400],["2026-12-14",43.93,51.26,43.81,45.8,532200],["2026-12-15",46.01,46.68,43.45,44.36,368100],["2026-12-16",44.61,47.63,44.06,45.19,488900],["2026-12-17",47.0,48.52,45.06,46.03,590700],["2026-12-18",48.5,48.5,45.06,46.82,2301600],["2026-12-21",46.78,47.74,44.46,45.11,701700],["2026-12-22",44.98,46.33,43.36,44.91,365900],["2026-12-23",45.01,46.1,41.54,42.48,413200],["2026-12-24",42.76,47.22,42.18,46.81,114200]];
+const DATANOTE="";
+</script>
+<script src="intra/LYCA.js?v=20261224778"></script>
+<script src="assets/chart.js?v=9ffa5aa9"></script></body></html>

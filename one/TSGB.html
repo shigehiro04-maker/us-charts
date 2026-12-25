@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!--kb-theme:v3--><script>(function(){var d=document.documentElement,
+m=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=m&&m[1];
+if(!t){try{t=localStorage.getItem('fdb-theme')}catch(e){}}
+if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+try{if(window.top!==window.self)d.classList.add('kb-embed')}catch(e){d.classList.add('kb-embed')}})();</script>
+<style id="kb-theme">
+:root{--kb-fg:#1f1f1e;--kb-line:#d6d5ce;--kb-hover:rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}
+/* スイッチ本体（トラック） */
+:root{--kb-trk:#e8e7e1;--kb-knob:#fff;--kb-ico:#d08a00;--kb-dim:#a9a79f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}}
+:root[data-theme="dark"]{--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}
+:root button.kb-theme.kb-theme{-webkit-appearance:none;appearance:none;position:relative;display:inline-block;box-sizing:border-box;
+width:54px;height:30px;min-width:54px;min-height:0;padding:0;border:1px solid var(--kb-line);border-radius:15px;background:var(--kb-trk);
+color:var(--kb-fg);font-size:0;line-height:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);vertical-align:middle;flex-shrink:0;
+overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+:root button.kb-theme.kb-theme:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+:root button.kb-theme.kb-theme svg{display:block;width:100%;height:100%}
+/* 両端の小さなアイコン（つまみが無い側だけ見える） */
+:root button.kb-theme.kb-theme .kb-trk{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;color:var(--kb-dim);transition:opacity .3s}
+:root button.kb-theme.kb-theme .kb-l{left:7px;opacity:0}
+:root button.kb-theme.kb-theme .kb-r{right:7px;opacity:1}
+/* つまみ */
+:root button.kb-theme.kb-theme .kb-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--kb-knob);
+color:var(--kb-ico);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transform:translateX(0);
+transition:transform .32s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+:root button.kb-theme.kb-theme:active .kb-knob{width:28px}
+:root button.kb-theme.kb-theme .kb-knob svg{position:absolute;inset:0;margin:auto;width:15px;height:15px;transition:opacity .25s,transform .35s}
+:root button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:1;transform:none}
+:root button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+/* ダーク表示中：つまみを右へ */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-l{opacity:1}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-r{opacity:0}}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-l{opacity:1}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-r{opacity:0}
+@media (prefers-reduced-motion:reduce){:root button.kb-theme.kb-theme *{transition:none!important}}
+/* 全ページ共通の置き場所：ページ右上の角 */
+:root button.kb-theme.kb-theme.kb-corner{position:absolute;top:12px;right:16px;z-index:60;margin:0;float:none}
+@media (max-width:700px){:root button.kb-theme.kb-theme.kb-corner{top:10px;right:12px}}
+/* 右上のスイッチの下に見えない「よけ」を置き、見出しの文字やボタンがスイッチと重ならないようにする */
+.kb-spacer{float:right;width:84px;height:46px;pointer-events:none}
+@media (max-width:700px){.kb-spacer{width:76px;height:44px}}
+html.kb-embed .kb-spacer{display:none}
+html.kb-embed button.kb-theme[data-kb]{display:none}
+
+</style><!--/kb-theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSGB Treasure Global Inc.｜分析ダッシュボード</title>
+<script>(function(){let t;try{t=localStorage.getItem('fdb-theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/one.css?v=202612261417">
+<!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--mobile-fix:v1--><style id="mobile-fix">
+.mf-spacer{display:none}
+html.mf-sa .mf-spacer{display:block;height:calc(env(safe-area-inset-bottom,0px) + 110px)}
+html.mf-sa .detail .inner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}
+</style><script>(function(){try{if(window.top!==window.self)return;
+var sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var touch=matchMedia('(pointer: coarse)').matches;
+if(sa||touch)document.documentElement.classList.add('mf-sa');}catch(e){}})();</script><!--/mobile-fix--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head>
+<body><!--kb-btn--><button class="tbtn kb-theme kb-corner" id="theme" type="button" aria-label="明暗を切り替え（ライト／ダーク）" title="明暗を切り替え（ライト／ダーク）"><span class="kb-trk kb-l"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg></span><span class="kb-trk kb-r"><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span><span class="kb-knob"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span></button><div class="kb-spacer" aria-hidden="true"></div><!--/kb-btn-->
+<div class="wrap">
+<header>
+  <h1 id="h-name"></h1><span class="cd" id="h-code"></span>
+  <span class="px" id="h-px"></span><span class="chg" id="h-chg"></span>
+  <span class="meta" id="h-meta"></span>
+  <span class="sp"><button class="tbtn" id="watchbtn" hidden>☆ 監視銘柄に追加</button><a class="tbtn" href="../index.html" style="text-decoration:none">トップ</a><a class="tbtn" href="index.html" style="text-decoration:none">銘柄一覧</a></span>
+</header>
+<div class="wbox" id="wbox" hidden></div>
+<div class="valline" id="valline" hidden></div>
+<div class="co1"><p class="biz" id="biz"></p>
+<p class="bizlink" id="bizlink" hidden></p>
+<p class="empline" id="empline" hidden></p></div>
+
+<section class="card" id="sigcard">
+  <div class="hero">
+    <div>
+      <div class="big" id="big"></div>
+      <div class="n1" id="notes"></div>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="quad" id="quad"></div>
+  </div>
+  <div class="sigfoot"><button class="tgl" id="sig-tgl" aria-expanded="false" title="内訳・推移"><span class="tri">▾</span> 内訳</button></div>
+  <div class="sigdet" id="sigdet" hidden>
+    <div><h5>テクニカルの内訳</h5><div id="partsT"></div></div>
+    <div><h5>ファンダメンタルの内訳</h5><div id="partsF"></div></div>
+    <div><h5>テクニカルスコアの推移</h5><div class="spk" id="spk"></div></div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="lcol">
+  <section class="card" id="chartcard">
+    <div id="cbar"><h2>チャート</h2>
+      <button id="b-tf" type="button"></button><button type="button" data-pg="tr">トレンド<s>系</s><em></em></button><button type="button" data-pg="os">オシレーター<s>系</s><em></em></button><button type="button" data-pg="sg"><s>売買</s>サイン<em></em></button><button type="button" id="b-ln">線</button>
+      <span class="gap"></span><a id="b-one" title="個別チャートを開く">個別 ›</a><button id="b-big" type="button" title="画面いっぱいに広げる" aria-label="画面いっぱいに広げる"><svg viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+    </div>
+    <div class="cpop" id="tpop" hidden></div>
+    <div class="cpop" id="lpop" hidden><button data-t="cur" class="on">カーソル</button><button data-t="line">トレンドライン</button><button data-t="hl">水平線</button><button data-t="fib">フィボナッチ</button><button data-t="ms">ものさし（値幅と率）</button><hr><button data-x="u">最後の線を消す</button><button data-x="c">線をすべて消す</button></div>
+    <div class="cpop" id="ch-det" data-g="tr" hidden>
+      <div class="ctab"><button type="button" data-pg="tr">トレンド系<em></em></button><button type="button" data-pg="os">オシレーター系<em></em></button><button type="button" data-pg="sg">売買サイン<em></em></button><button type="button" id="cdx" aria-label="閉じる">×</button></div>
+      <div class="lg p-tr"><label><input type="checkbox" id="cb-vp" checked>価格帯別出来高を重ねる</label></div>
+      <div id="indsel"></div>
+      <div class="p-sg">
+        <div class="lg"><label><input type="checkbox" id="cb-mk" checked>売買サインを表示</label><label><input type="checkbox" id="cb-lv" checked>IN・利確・損切りの線を表示</label></div>
+        <div class="lg sgopt" id="sgopt"><span class="sgkinds" id="sgkinds"></span></div>
+        <div class="lg sgopt" id="sgopt2">
+          <div class="seg" id="sgstyle"><button type="button" data-st="label">ラベル（買・売）</button><button type="button" data-st="tri">大きい三角</button></div>
+          <label><input type="checkbox" id="sgvl">縦線も引く</label>
+          <button type="button" class="sgbtn" id="sgdef">既定に戻す</button><button type="button" class="sgbtn" id="sgnone">すべて外す</button>
+        </div>
+        <div class="lvbar" id="lvbar"></div>
+      </div>
+    </div>
+    <div id="chart"><canvas id="ccv"></canvas><div id="cleg"></div><div id="vmt" class="seg" hidden><button type="button" data-m="v">出来高</button><button type="button" data-m="a">売買代金</button></div><div id="chint" hidden></div><div id="cmsg" hidden></div></div>
+    <div id="cbot"><div id="crg"></div><span class="gap"></span><button id="cz-out" type="button" title="縮小" aria-label="縮小">−</button><button id="cz-in" type="button" title="拡大" aria-label="拡大">＋</button></div>
+  </section>
+  <section class="card" id="bscard"><div class="bsgrid"><div class="fp" id="fp-bs"></div><div class="fp" id="fp-holders"></div></div></section>
+  </div>
+
+  <div class="rcol">
+  <section class="card" id="jkcard">
+    <h2><span style="white-space:nowrap">需給</span> <span class="hint" id="jk-hint"></span><a class="jklink" id="jk-link" href="#">空売りの内訳 ›</a></h2>
+    <div class="jkg" id="jkg"></div>
+    <div class="jkf" id="jkf"></div>
+  </section>
+  <section class="card" id="fundcard">
+    <h2>ファンダメンタル <span class="hint" id="f-hint"></span></h2>
+    <div class="jcards" id="jcards"></div>
+    <div class="fgrid" id="fgrid"><div class="fp" id="fp-annual"></div><div class="fp" id="fp-cf"></div><div class="fp" id="fp-q"></div><div class="fp" id="fp-div"></div></div>
+    <div class="meta" id="fmeta"></div>
+  </section>
+  </div>
+</div>
+<section class="card" id="ancard" hidden>
+  <h2><span style="white-space:nowrap">アナリスト予想</span> <span class="hint" id="an-hint"></span><a class="jklink" id="an-link" href="../list.html#rank=an:cnt">アナリスト予想ランキング ›</a></h2>
+  <div class="angrid"><div id="an-t"></div><div id="an-b"></div><div class="ancs" id="an-cw"><div id="an-cs"></div><div id="an-ct"></div></div><div id="an-c"></div></div>
+  <div class="anfoot"><button class="tgl" id="an-tgl" aria-expanded="false"><span class="tri">▾</span> <span class="pc">アナリストごとの目標株価・投資判断</span><span class="sp">業績予想・決算サプライズ・アナリスト別</span></button></div>
+  <div id="an-det" hidden><div id="an-u"></div></div>
+</section>
+<section class="card" id="aicard" hidden>
+  <h2><span style="white-space:nowrap">AI予想</span> <span class="hint" id="ai-hint"></span><a class="jklink" href="../ai_yosou.html#rk">AI予想ランキング ›</a></h2>
+  <div class="aigrid"><div id="ai-t"></div><div id="ai-fan"></div></div>
+  <div id="ai-ref"></div>
+</section>
+<section class="card" id="sncard" hidden>
+  <h2><span style="white-space:nowrap">センチメント</span> <span class="hint" id="sn-hint"></span><a class="jklink" href="../sentiment.html#rk">センチメントランキング ›</a></h2>
+  <div class="sngrid"><div id="sn-n"></div><div id="sn-f"></div><div id="sn-r"></div></div>
+</section>
+<section class="card" id="cocard" hidden>
+  <h2><span style="white-space:nowrap">同業他社・関連企業</span> <span class="hint" id="co-hint"></span></h2>
+  <div class="cogrid"><div id="co-peer"></div><div id="co-rel"></div></div>
+</section>
+<footer><span></span><span id="gen"></span></footer>
+</div>
+<div id="tip"></div>
+<script src="assets/watch.js"></script>
+<script>const DATA={"info":{"code":"TSGB","name":"Treasure Global Inc.","market":"NASDAQ","sector":"情報技術","date":"2026-12-24","price":4.32,"chg":-0.5099999999999998,"chgp":-10.559006211180119,"biz":"米国のソフトウェア会社（業務アプリ）（情報技術）。従業員 12人。","url":"https://treasureglobal.org","fdate":"2026-06-30"},"px":{"show":750,"d":["2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"o":[4.3,4.4,4.2,4.4,4.1,4.7,3.8,3.9,4.3,3.9,3.8,3.1,2.8,2.7,2.6,3,3.4,3.9,3.8,3.5,3.6,3.7,3.7,3.6,3.7,4.3,4.5,3.9,4.9,4.3,5.1,5.2,4.9],"h":[4.6,4.6,4.5,4.4,4.4,4.7,3.9,4.3,4.3,4,3.8,3.3,2.9,2.8,3,4.7,4.4,3.9,4.5,4.3,4.5,3.9,4.5,3.9,4.6,5,4.9,5,4.9,5.8,5.3,5.8,4.9],"l":[4.2,4.1,4.1,3.4,3.8,3.7,3.5,3.7,3.8,3.8,2.9,2.7,2.6,2.6,2.6,3,3.3,3.6,3.7,3.1,3.6,3.2,3.5,3.4,3.7,4,3.9,3.9,4.2,4.3,4.9,4.7,4.3],"c":[4.4,4.3,4.4,3.7,4.3,4,3.6,4.2,4.1,3.9,3.1,2.7,2.7,2.6,3,3.6,4,3.6,4,3.9,3.7,3.8,3.8,3.4,3.9,4.4,4.2,4.7,4.3,5.1,5.2,4.8,4.3],"v":[28600,19025,25546,73446,133338,33500,49100,1850800,145500,29100,39000,29100,30600,14900,33000,406400,47500,9800,70200,130800,31400,33400,209200,10800,33200,48400,357600,242000,13000,73600,7900,37200,9800],"yr":{"d":["2026-11-09"],"o":[4.27],"h":[5.82],"l":[2.55],"c":[4.32],"v":[4306755]}},"fy":[{"fy":"2022-06","sales":79674879.0,"op":-10176798.0,"ni":-11746014.0,"opm":-12.77,"ocf":-8663901.0,"fcf":-8976259.0,"eqr":-576.74,"roe":75.31157353362367,"per":null},{"fy":"2023-06","sales":69408319.0,"op":-10236866.0,"ni":-11727711.0,"opm":-14.75,"ocf":-9560285.0,"fcf":-9647249.0,"eqr":-2.05,"roe":8998.335788601418,"per":null},{"fy":"2024-06","sales":22066829.0,"op":-6062982.0,"ni":-6586623.0,"opm":-27.48,"ocf":-4712806.0,"fcf":-4920665.0,"eqr":79.02,"roe":-194.82825174303915,"per":null},{"fy":"2026-06","sales":5169784.0,"op":-16426327.0,"ni":-11085040.0,"opm":-317.74,"ocf":-6884451.0,"fcf":-9621167.0,"eqr":70.23,"roe":-81.70241721091139,"per":null}],"extra":{"mcap":0.03961021,"ev_ebitda":null,"fscore":3.0,"payout":null,"beta":null,"cagr":-49.53,"dy":0.0,"roe":-81.70241721091139,"opm":-317.74,"eqr":70.23,"per":-0.36,"pbr":0.29,"sec_per":26.31,"sec_pbr":2.625,"sec_roe":13.628670748376129,"sec_opm":11.205,"sec_eqr":56.12,"rank":"520.0","nsec":"780"},"kb":{"annual":[{"fy":"22/6期","fyEnd":"2022-06-30","fc":null,"disc":null,"rev":79.675,"op":-10.177,"odp":-11.73,"ni":-11.746,"opm":-0.1277314088484468,"ocf":-8.664,"icf":-0.312,"fcf":8.164,"cash":1.845,"frcf":-8.975999999999999,"dps":0.0,"payout":null,"eps":null},{"fy":"23/6期","fyEnd":"2023-06-30","fc":null,"disc":null,"rev":69.408,"op":-10.237,"odp":-11.63,"ni":-11.728,"opm":-0.14749020285846012,"ocf":-9.56,"icf":-0.061,"fcf":12.659,"cash":4.594,"frcf":-9.621,"dps":0.0,"payout":null,"eps":-1172771.1},{"fy":"24/6期","fyEnd":"2024-06-30","fc":null,"disc":null,"rev":22.067,"op":-6.063,"odp":-6.547,"ni":-6.587,"opm":-0.2747541577921784,"ocf":-4.713,"icf":-0.253,"fcf":0.35,"cash":0.372,"frcf":-4.966,"dps":0.0,"payout":null,"eps":-95458.3},{"fy":"26/6期","fyEnd":"2026-06-30","fc":null,"disc":null,"rev":5.17,"op":-16.426,"odp":-10.888,"ni":-11.085,"opm":-3.1771760154738877,"ocf":-6.884,"icf":-3.078,"fcf":11.61,"cash":1.591,"frcf":-9.962,"dps":0.0,"payout":null,"eps":-131.21}],"fc":null,"quarters":[{"fy":"25/09","fyEnd":"2025-09-30","perEnd":"2025-09-30","perSt":null,"rev":0.183,"op":-1.74,"odp":-2.134,"ni":-2.134,"opm":-9.508196721311476},{"fy":"25/12","fyEnd":"2025-12-31","perEnd":"2025-12-31","perSt":null,"rev":1.081,"op":-7.669,"odp":-3.01,"ni":-3.11,"opm":-7.094357076780758},{"fy":"26/03","fyEnd":"2026-03-31","perEnd":"2026-03-31","perSt":null,"rev":1.501,"op":-4.186,"odp":-2.271,"ni":-2.321,"opm":-2.788807461692205},{"fy":"26/06","fyEnd":"2026-06-30","perEnd":"2026-06-30","perSt":null,"rev":2.405,"op":-2.831,"odp":-3.473,"ni":-3.52,"opm":-1.1771309771309773},{"fy":"26/09","fyEnd":"2026-09-30","perEnd":"2026-09-30","perSt":null,"rev":2.208,"op":-1.299,"odp":1.832,"ni":1.79,"opm":-0.5883152173913042}],"odpName":"税引前利益","holders":{"asof":"2026-09-30","filed":"2026-09-30","issued":916903.0,"treasury":0,"holders":[["Jane Street Group, LLC",690,0.0008],["Vanguard Fiduciary Trust Co",482,0.0005],["Vanguard Capital Management LLC",331,0.0004],["UBS Group AG",8,0.0],["Tower Research Capital LLC (TRC)",8,0.0],["Citigroup Inc.",5,0.0]]},"bs":[{"fy":"22/6","fyEnd":"2022-06-30","std":"US","ta":2.704,"tl":18.301,"na":-15.597,"noCA":false,"cash":1.845,"recv":0.0,"inv":0.216,"oca":0.212,"ppe":0.338,"onca":0.093,"pay":0.04,"ocl":18.182,"ncl":0.079,"eq":-15.597,"oeq":0.0,"neg":true},{"fy":"23/6","fyEnd":"2023-06-30","std":"US","ta":6.372,"tl":6.503,"na":-0.13,"noCA":false,"cash":4.594,"recv":0.163,"inv":0.401,"oca":0.873,"ppe":0.341,"onca":0.0,"pay":0.043,"ocl":6.43,"ncl":0.03,"eq":-0.13,"oeq":0.0,"neg":true},{"fy":"24/6","fyEnd":"2024-06-30","std":"US","ta":4.279,"tl":0.898,"na":3.381,"noCA":false,"cash":0.372,"recv":0.0,"inv":0.027,"oca":0.558,"ppe":0.191,"onca":3.131,"pay":0.022,"ocl":0.873,"ncl":0.003,"eq":3.381,"oeq":0.0},{"fy":"26/6","fyEnd":"2026-06-30","std":"US","ta":19.318,"tl":5.752,"na":13.566,"noCA":false,"cash":1.591,"recv":0.246,"inv":0.023,"oca":7.802,"ppe":0.192,"onca":9.464,"pay":0.02,"ocl":4.453,"ncl":1.279,"eq":13.566,"oeq":0.0}]},"srow":{"c":"TSGB","n":"Treasure Global Inc.","m":"NASDAQ","s":"情報技術","d":"2026-12-24","p":4.32,"chg":-10.56,"ts":null,"tt":null,"to":-13,"lv":null,"tc":[null,null,null,null,null,-0.03,-0.23,0.65],"tr":[11.3,null,null,1,2.47,0,null,1,50.7,62,66,0.34,null,null,null],"te":[],"hp0":2.63,"hpk":0.00255255,"hp":[690,662,700,427,662,537,392,615,572,490,202,31,27,0,145,400,529,376,548,501,423,439,452,309,490,705,615,829,674,964,999,862,662],"hs":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"fs":32,"fc":[1,-1,-1,0.5,-0.33,-1],"fr":[-0.4,0.29,5,"PBR",-81.7,1,-317.7,-76.6,-49.5,1,70.2,4,3,-242.9,0,0,null],"ff":["赤字"],"fp":"2026-06-30","dv":45.1,"mc":6},"smeta":{"tw":{"hi52":0.25,"lv":0.25,"ma":0.15,"ichi":0.1,"macd":0.05,"rsi":0.05,"bb":0.05,"vol":0.1},"fw":{"val":0.55,"prof":0.1,"grow":0.05,"safe":0.1,"fs":0.1,"cash":0.1},"levels":{"t":[40,15,-15,-30],"f":[45,20,-5,-20],"tr":[50,20,-20,-50],"os":[70,35,-35,-70],"ad":[60,40,-40,-60]},"names":["良好","やや良好","中立","弱い","避ける"]},"jk":{"score":65.0,"ratio":null,"buy":null,"sell":null,"dbuy":null,"dsell":null,"days":null,"pl":null,"lend":null,"short":0.7,"sp":0.7,"si":6400.0,"sic":-88.9,"dtc":0.01,"inst":0.2,"ins":0.7,"judge":"好需給","memo":"空売りが少ない・買い戻しが進んだ","asof":"2026-11-13","flag":"","kind":""},"val":{"f":32.1,"mean":32.1,"mode":32.1,"sd":null,"cv":null,"va":33.5,"lo":32.1,"f0":32.1,"hi":32.1,"nm":1,"px":4.3,"per":null,"pbr":32.1,"dcf":null,"ddm":null,"h":2.2,"rim":1.9,"tk":0,"adj":false,"adju":false,"rel":"低","note":"理論株価が株価の3倍超（特殊要因の確認を）","asof":"2026-12-24"},"shape":null,"an":null,"co":{"cur":"ドル","ind":"Software - Application","emp":{"emp":12.0},"peers":[["TSGB","Treasure Global Inc.",0,-0.4,0.29,-81.7,-317.7,0,null],["ANT","Anthropic, PBC",20992.3,-50,-41.56,null,-175.8,0,null],["AIXI","XIAO-I Corporation",0,0,-0.01,null,-783.6,0,null],["NA","Nano Labs Ltd",0.2,1.1,0.21,18.1,264.4,0,null],["GVAI","Goodvision AI Holding Limited",1,1228.9,661.51,53.8,1.2,null,null]],"rel":[],"rec":[]},"sn":null,"ai":{"asof":"2026-12-24","cur":"ドル","px":4.32,"liq":false,"n":3619,"h":{"1":[0.496,null,null,null,-0.115,0.117,null,null,[-6,3,8],0.0,null],"5":[0.499,null,null,null,-0.265,0.261,null,null,[2,-10,-7],0.0,null],"20":[0.431,null,null,null,-0.575,0.491,null,null,[-10,-6,-3],-0.045,null],"60":[0.369,null,null,null,-1.051,0.869,null,null,[-6,-10,-11],-0.096,null]},"g":["勢い（1〜2週間）","直近の1日","1〜3か月の流れ","半年〜1年の流れ","高値・安値からの位置","値動きの荒さ","出来高","売買代金の大きさ","アナリストの変更","業種の勢い・ベータ","決算・割安さ","空売り"],"ref":[["純利益の前年同期比","決算","増益",1],["売上高の前年同期比","決算","+200.0%",1]],"used":["アナリスト","業種・ベータ","決算","需給"],"bt":{"1":[0.5255,0.5192,0.5133,0.5077,0.4723,0.5133],"5":[0.5485,0.5274,0.5108,0.508,0.5108,0.5108],"20":[0.5608,0.5194,0.4998,0.4998,0.5045,0.4998],"60":[0.5652,0.5254,0.5023,0.5006,0.5011,0.5023]}},"gen":"2026-12-26 14:18"};</script>
+<script src="assets/one.js?v=202612261417"></script>
+<!--mobile-fix-spacer--><div class="mf-spacer" aria-hidden="true"></div><!--/mobile-fix-spacer--></body>
+</html>

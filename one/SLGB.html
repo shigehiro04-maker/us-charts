@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!--kb-theme:v3--><script>(function(){var d=document.documentElement,
+m=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=m&&m[1];
+if(!t){try{t=localStorage.getItem('fdb-theme')}catch(e){}}
+if(t==='dark'||t==='light')d.setAttribute('data-theme',t);
+try{if(window.top!==window.self)d.classList.add('kb-embed')}catch(e){d.classList.add('kb-embed')}})();</script>
+<style id="kb-theme">
+:root{--kb-fg:#1f1f1e;--kb-line:#d6d5ce;--kb-hover:rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}}
+:root[data-theme="dark"]{--kb-fg:#ecebe6;--kb-line:#3b3b38;--kb-hover:rgba(255,255,255,.08)}
+/* スイッチ本体（トラック） */
+:root{--kb-trk:#e8e7e1;--kb-knob:#fff;--kb-ico:#d08a00;--kb-dim:#a9a79f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}}
+:root[data-theme="dark"]{--kb-trk:#2b2b29;--kb-knob:#45453f;--kb-ico:#f3d36a;--kb-dim:#6f6e68}
+:root button.kb-theme.kb-theme{-webkit-appearance:none;appearance:none;position:relative;display:inline-block;box-sizing:border-box;
+width:54px;height:30px;min-width:54px;min-height:0;padding:0;border:1px solid var(--kb-line);border-radius:15px;background:var(--kb-trk);
+color:var(--kb-fg);font-size:0;line-height:0;cursor:pointer;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);vertical-align:middle;flex-shrink:0;
+overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+:root button.kb-theme.kb-theme:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}
+:root button.kb-theme.kb-theme svg{display:block;width:100%;height:100%}
+/* 両端の小さなアイコン（つまみが無い側だけ見える） */
+:root button.kb-theme.kb-theme .kb-trk{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;color:var(--kb-dim);transition:opacity .3s}
+:root button.kb-theme.kb-theme .kb-l{left:7px;opacity:0}
+:root button.kb-theme.kb-theme .kb-r{right:7px;opacity:1}
+/* つまみ */
+:root button.kb-theme.kb-theme .kb-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--kb-knob);
+color:var(--kb-ico);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.06);transform:translateX(0);
+transition:transform .32s cubic-bezier(.3,1.35,.5,1),background .3s,color .3s}
+:root button.kb-theme.kb-theme:active .kb-knob{width:28px}
+:root button.kb-theme.kb-theme .kb-knob svg{position:absolute;inset:0;margin:auto;width:15px;height:15px;transition:opacity .25s,transform .35s}
+:root button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:1;transform:none}
+:root button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+/* ダーク表示中：つまみを右へ */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-l{opacity:1}
+:root:not([data-theme="light"]) button.kb-theme.kb-theme .kb-r{opacity:0}}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob{transform:translateX(24px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme:active .kb-knob{transform:translateX(20px)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-knob .kb-moon{opacity:1;transform:none}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-l{opacity:1}
+:root[data-theme="dark"] button.kb-theme.kb-theme .kb-r{opacity:0}
+@media (prefers-reduced-motion:reduce){:root button.kb-theme.kb-theme *{transition:none!important}}
+/* 全ページ共通の置き場所：ページ右上の角 */
+:root button.kb-theme.kb-theme.kb-corner{position:absolute;top:12px;right:16px;z-index:60;margin:0;float:none}
+@media (max-width:700px){:root button.kb-theme.kb-theme.kb-corner{top:10px;right:12px}}
+/* 右上のスイッチの下に見えない「よけ」を置き、見出しの文字やボタンがスイッチと重ならないようにする */
+.kb-spacer{float:right;width:84px;height:46px;pointer-events:none}
+@media (max-width:700px){.kb-spacer{width:76px;height:44px}}
+html.kb-embed .kb-spacer{display:none}
+html.kb-embed button.kb-theme[data-kb]{display:none}
+
+</style><!--/kb-theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLGB Smart Logistics Global Limited｜分析ダッシュボード</title>
+<script>(function(){let t;try{t=localStorage.getItem('fdb-theme')}catch(e){}if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="stylesheet" href="assets/one.css?v=202612261417">
+<!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--mobile-fix:v1--><style id="mobile-fix">
+.mf-spacer{display:none}
+html.mf-sa .mf-spacer{display:block;height:calc(env(safe-area-inset-bottom,0px) + 110px)}
+html.mf-sa .detail .inner{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 140px)}
+</style><script>(function(){try{if(window.top!==window.self)return;
+var sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+var touch=matchMedia('(pointer: coarse)').matches;
+if(sa||touch)document.documentElement.classList.add('mf-sa');}catch(e){}})();</script><!--/mobile-fix--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head>
+<body><!--kb-btn--><button class="tbtn kb-theme kb-corner" id="theme" type="button" aria-label="明暗を切り替え（ライト／ダーク）" title="明暗を切り替え（ライト／ダーク）"><span class="kb-trk kb-l"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg></span><span class="kb-trk kb-r"><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span><span class="kb-knob"><svg class="kb-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></svg><svg class="kb-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.2 9.2 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg></span></button><div class="kb-spacer" aria-hidden="true"></div><!--/kb-btn-->
+<div class="wrap">
+<header>
+  <h1 id="h-name"></h1><span class="cd" id="h-code"></span>
+  <span class="px" id="h-px"></span><span class="chg" id="h-chg"></span>
+  <span class="meta" id="h-meta"></span>
+  <span class="sp"><button class="tbtn" id="watchbtn" hidden>☆ 監視銘柄に追加</button><a class="tbtn" href="../index.html" style="text-decoration:none">トップ</a><a class="tbtn" href="index.html" style="text-decoration:none">銘柄一覧</a></span>
+</header>
+<div class="wbox" id="wbox" hidden></div>
+<div class="valline" id="valline" hidden></div>
+<div class="co1"><p class="biz" id="biz"></p>
+<p class="bizlink" id="bizlink" hidden></p>
+<p class="empline" id="empline" hidden></p></div>
+
+<section class="card" id="sigcard">
+  <div class="hero">
+    <div>
+      <div class="big" id="big"></div>
+      <div class="n1" id="notes"></div>
+      <div class="plan" id="plan"></div>
+    </div>
+    <div class="quad" id="quad"></div>
+  </div>
+  <div class="sigfoot"><button class="tgl" id="sig-tgl" aria-expanded="false" title="内訳・推移"><span class="tri">▾</span> 内訳</button></div>
+  <div class="sigdet" id="sigdet" hidden>
+    <div><h5>テクニカルの内訳</h5><div id="partsT"></div></div>
+    <div><h5>ファンダメンタルの内訳</h5><div id="partsF"></div></div>
+    <div><h5>テクニカルスコアの推移</h5><div class="spk" id="spk"></div></div>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="lcol">
+  <section class="card" id="chartcard">
+    <div id="cbar"><h2>チャート</h2>
+      <button id="b-tf" type="button"></button><button type="button" data-pg="tr">トレンド<s>系</s><em></em></button><button type="button" data-pg="os">オシレーター<s>系</s><em></em></button><button type="button" data-pg="sg"><s>売買</s>サイン<em></em></button><button type="button" id="b-ln">線</button>
+      <span class="gap"></span><a id="b-one" title="個別チャートを開く">個別 ›</a><button id="b-big" type="button" title="画面いっぱいに広げる" aria-label="画面いっぱいに広げる"><svg viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></button>
+    </div>
+    <div class="cpop" id="tpop" hidden></div>
+    <div class="cpop" id="lpop" hidden><button data-t="cur" class="on">カーソル</button><button data-t="line">トレンドライン</button><button data-t="hl">水平線</button><button data-t="fib">フィボナッチ</button><button data-t="ms">ものさし（値幅と率）</button><hr><button data-x="u">最後の線を消す</button><button data-x="c">線をすべて消す</button></div>
+    <div class="cpop" id="ch-det" data-g="tr" hidden>
+      <div class="ctab"><button type="button" data-pg="tr">トレンド系<em></em></button><button type="button" data-pg="os">オシレーター系<em></em></button><button type="button" data-pg="sg">売買サイン<em></em></button><button type="button" id="cdx" aria-label="閉じる">×</button></div>
+      <div class="lg p-tr"><label><input type="checkbox" id="cb-vp" checked>価格帯別出来高を重ねる</label></div>
+      <div id="indsel"></div>
+      <div class="p-sg">
+        <div class="lg"><label><input type="checkbox" id="cb-mk" checked>売買サインを表示</label><label><input type="checkbox" id="cb-lv" checked>IN・利確・損切りの線を表示</label></div>
+        <div class="lg sgopt" id="sgopt"><span class="sgkinds" id="sgkinds"></span></div>
+        <div class="lg sgopt" id="sgopt2">
+          <div class="seg" id="sgstyle"><button type="button" data-st="label">ラベル（買・売）</button><button type="button" data-st="tri">大きい三角</button></div>
+          <label><input type="checkbox" id="sgvl">縦線も引く</label>
+          <button type="button" class="sgbtn" id="sgdef">既定に戻す</button><button type="button" class="sgbtn" id="sgnone">すべて外す</button>
+        </div>
+        <div class="lvbar" id="lvbar"></div>
+      </div>
+    </div>
+    <div id="chart"><canvas id="ccv"></canvas><div id="cleg"></div><div id="vmt" class="seg" hidden><button type="button" data-m="v">出来高</button><button type="button" data-m="a">売買代金</button></div><div id="chint" hidden></div><div id="cmsg" hidden></div></div>
+    <div id="cbot"><div id="crg"></div><span class="gap"></span><button id="cz-out" type="button" title="縮小" aria-label="縮小">−</button><button id="cz-in" type="button" title="拡大" aria-label="拡大">＋</button></div>
+  </section>
+  <section class="card" id="bscard"><div class="bsgrid"><div class="fp" id="fp-bs"></div><div class="fp" id="fp-holders"></div></div></section>
+  </div>
+
+  <div class="rcol">
+  <section class="card" id="jkcard">
+    <h2><span style="white-space:nowrap">需給</span> <span class="hint" id="jk-hint"></span><a class="jklink" id="jk-link" href="#">空売りの内訳 ›</a></h2>
+    <div class="jkg" id="jkg"></div>
+    <div class="jkf" id="jkf"></div>
+  </section>
+  <section class="card" id="fundcard">
+    <h2>ファンダメンタル <span class="hint" id="f-hint"></span></h2>
+    <div class="jcards" id="jcards"></div>
+    <div class="fgrid" id="fgrid"><div class="fp" id="fp-annual"></div><div class="fp" id="fp-cf"></div><div class="fp" id="fp-q"></div><div class="fp" id="fp-div"></div></div>
+    <div class="meta" id="fmeta"></div>
+  </section>
+  </div>
+</div>
+<section class="card" id="ancard" hidden>
+  <h2><span style="white-space:nowrap">アナリスト予想</span> <span class="hint" id="an-hint"></span><a class="jklink" id="an-link" href="../list.html#rank=an:cnt">アナリスト予想ランキング ›</a></h2>
+  <div class="angrid"><div id="an-t"></div><div id="an-b"></div><div class="ancs" id="an-cw"><div id="an-cs"></div><div id="an-ct"></div></div><div id="an-c"></div></div>
+  <div class="anfoot"><button class="tgl" id="an-tgl" aria-expanded="false"><span class="tri">▾</span> <span class="pc">アナリストごとの目標株価・投資判断</span><span class="sp">業績予想・決算サプライズ・アナリスト別</span></button></div>
+  <div id="an-det" hidden><div id="an-u"></div></div>
+</section>
+<section class="card" id="aicard" hidden>
+  <h2><span style="white-space:nowrap">AI予想</span> <span class="hint" id="ai-hint"></span><a class="jklink" href="../ai_yosou.html#rk">AI予想ランキング ›</a></h2>
+  <div class="aigrid"><div id="ai-t"></div><div id="ai-fan"></div></div>
+  <div id="ai-ref"></div>
+</section>
+<section class="card" id="sncard" hidden>
+  <h2><span style="white-space:nowrap">センチメント</span> <span class="hint" id="sn-hint"></span><a class="jklink" href="../sentiment.html#rk">センチメントランキング ›</a></h2>
+  <div class="sngrid"><div id="sn-n"></div><div id="sn-f"></div><div id="sn-r"></div></div>
+</section>
+<section class="card" id="cocard" hidden>
+  <h2><span style="white-space:nowrap">同業他社・関連企業</span> <span class="hint" id="co-hint"></span></h2>
+  <div class="cogrid"><div id="co-peer"></div><div id="co-rel"></div></div>
+</section>
+<footer><span></span><span id="gen"></span></footer>
+</div>
+<div id="tip"></div>
+<script src="assets/watch.js"></script>
+<script>const DATA={"info":{"code":"SLGB","name":"Smart Logistics Global Limited","market":"NASDAQ","sector":"資本財","date":"2026-12-24","price":0.161,"chg":0.014000000000000012,"chgp":9.523809523809533,"biz":"企業間の契約物流の会社。","url":"https://www.smartlogisticsglobal.com","fdate":"2025-12-31"},"px":{"show":750,"d":["2025-10-15","2025-10-16","2025-10-17","2025-10-20","2025-10-21","2025-10-22","2025-10-23","2025-10-24","2025-10-27","2025-10-28","2025-10-29","2025-10-30","2025-10-31","2025-11-03","2025-11-04","2025-11-05","2025-11-06","2025-11-07","2025-11-10","2025-11-11","2025-11-12","2025-11-13","2025-11-14","2025-11-17","2025-11-18","2025-11-19","2025-11-20","2025-11-21","2025-11-24","2025-11-25","2025-11-26","2025-11-28","2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2025-12-31","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-01","2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24"],"o":[5.4,4.7,3.5,2.9,2.9,3.5,4,5,3,3,2.9,2.9,2.9,2.6,2.4,2.1,2.2,2,2,2,2.4,2,2.2,2,2,2.1,2.1,2,1.9,1.8,1.8,1.8,1.9,2.1,2,2,2,2,1.9,1.9,1.9,1.6,1.6,1.5,1.4,1.3,1.2,1.1,1.2,1.1,0.9,1,1.4,1.4,1.3,1.3,1.2,1.2,1.2,1.2,1.2,1.1,1.2,1,1.4,1.2,3.6,1.9,1.6,1.3,2,2,3.1,3,2.7,2.2,1.9,1.7,1.5,1.7,1.6,1.6,1.5,1.3,1.4,1.4,1.2,1.3,1.7,1.4,1.4,1.3,1.3,1.2,1.3,1.2,1.2,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.7,0.7,0.8,0.9,0.8,0.9,0.9,0.9,0.9,0.9,0.8,0.9,0.9,0.9,0.8,0.8,0.8,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.2,0.7,0.7,0.8,0.8,0.8,0.8,0.8,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.7,0.6,0.6,0.5,0.6,0.6,0.5,0.5,1.1,0.7,0.7,0.8,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.8,0.5,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.1,0.1],"h":[5.5,5.5,4,2.9,3.1,4.6,6.1,5.5,3.2,3,3.6,3.1,3,2.7,2.4,2.4,2.4,2.1,2.1,2.4,2.4,2.2,2.2,2.4,2.2,2.1,2.1,2,1.9,1.9,1.8,1.9,2.2,2.2,2.1,2.2,2.1,2,2,1.9,1.9,1.7,1.6,1.5,1.4,1.3,1.2,1.2,1.2,1.1,1.1,1.5,1.4,1.4,1.4,1.3,1.3,1.3,1.2,1.2,1.2,1.2,1.2,1.4,1.4,1.3,3.9,2,1.6,3.2,2.1,4.2,3.8,3.4,2.9,2.4,1.9,1.7,1.7,1.7,1.7,1.6,1.5,1.4,1.4,1.4,1.3,1.6,1.7,1.4,1.4,1.7,1.5,1.3,1.3,1.2,1.2,1.2,1.2,1.1,1.1,1.2,1.1,1.1,1.1,1.1,1,1,0.9,1,0.9,0.9,0.9,0.9,0.9,0.8,0.7,1.2,0.9,0.9,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.8,0.8,0.7,0.8,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.6,0.6,0.5,0.5,0.5,0.6,0.6,0.5,0.6,0.6,1.7,0.9,1,0.9,0.9,1.2,0.8,0.8,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,1.2,0.8,0.8,0.8,0.7,0.6,0.6,0.6,0.5,0.5,0.5,0.6,0.5,0.8,0.6,0.7,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.4,0.5,0.5,0.4,0.4,0.4,0.4,0.4,0.3,0.4,0.3,0.3,0.3,0.3,0.4,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.4,0.4,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2],"l":[5.1,3,3.3,2.4,2.7,3.5,4,4.8,2.8,2.6,2.9,2.9,2.5,2.1,2.1,2,2,1.9,2,2,2.1,2,2,2,2,2,2,1.9,1.8,1.8,1.8,1.8,1.7,1.9,1.9,2,1.9,1.9,1.9,1.8,1.6,1.6,1.4,1.4,1.3,1.2,1.1,1.1,1,0.9,0.9,1,1,1.1,1.3,1.2,1.2,1.2,1.2,1.1,1.1,1.1,1,1,1.2,1.2,1.7,1.6,1.2,1.3,1.6,2,2.7,2.1,2.1,1.8,1.6,1.4,1.5,1.5,1.5,1.5,1.2,1.3,1.4,1.2,1.2,1.2,1.3,1.3,1.3,1.3,1.2,1.2,1.1,1.2,1.1,1.1,1.1,1.1,1.1,1.1,1.1,1,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.8,0.6,0.7,0.7,0.8,0.9,0.8,0.9,0.9,0.9,0.9,0.8,0.8,0.8,0.9,0.8,0.8,0.7,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.6,0.5,0.6,0.6,0.6,0.6,0.5,0.4,0.4,0.5,0.4,0.4,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.7,0.7,0.8,0.7,0.8,0.8,0.7,0.7,0.6,0.6,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.8,0.7,0.7,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.4,0.4,0.4,0.4,0.4,0.3,0.4,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.1,0.1,0.1],"c":[5.3,3.5,3.5,2.6,3.1,4.1,5.3,5.1,3,2.9,3.1,3,2.6,2.4,2.1,2.3,2,2,2,2.3,2.2,2,2,2.1,2.1,2.1,2,1.9,1.8,1.8,1.8,1.8,2.2,2,1.9,2.1,2.1,1.9,1.9,1.8,1.6,1.6,1.5,1.4,1.3,1.2,1.1,1.1,1,1,1.1,1.4,1.1,1.2,1.4,1.2,1.3,1.2,1.2,1.2,1.2,1.2,1,1.3,1.2,1.2,1.8,1.7,1.2,2.5,2,2.9,2.9,2.2,2.2,1.8,1.7,1.5,1.6,1.6,1.6,1.5,1.4,1.4,1.4,1.3,1.2,1.5,1.4,1.3,1.3,1.4,1.3,1.2,1.2,1.2,1.1,1.2,1.1,1.1,1.1,1.1,1.1,1.1,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.7,0.7,0.7,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.9,0.9,0.9,0.9,0.8,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.6,0.5,0.5,0.5,0.5,0.7,0.8,0.9,0.8,0.7,0.8,0.8,0.7,0.7,0.6,0.6,0.5,0.6,0.6,0.6,0.7,0.6,0.7,0.7,0.7,0.7,0.6,0.5,0.6,0.6,0.5,0.5,0.5,1,0.8,0.8,0.6,0.6,0.6,0.5,0.6,0.5,0.5,0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.4,0.4,0.5,0.4,0.4,0.4,0.4,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.3,0.3,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.1,0.2,0.2,0.1,0.1,0.2],"v":[2323500,1303100,128600,4260600,2078300,1385800,834100,190800,8187400,596700,1076600,187000,291200,136600,130000,98400,136500,87700,74300,108800,62000,61700,23300,105000,18300,32700,34600,36800,40700,29100,11900,21800,143000,23500,19200,32500,13500,32500,25200,35900,55000,16300,43500,51200,15600,55200,58100,39100,42100,61100,223100,520600,239800,3683600,321300,95600,114400,45500,26100,89300,65600,45900,50500,313500,77500,3777800,80564000,1308900,599800,45854700,984000,42093400,2006300,844700,509900,416500,227100,115300,135100,101000,100900,47000,151300,35000,53100,59700,75100,219800,303100,50400,96900,470700,116700,62000,117000,54400,71100,32200,41200,40500,47500,33800,50000,51600,34100,117000,84700,137000,48400,37200,45400,38900,93700,77000,171900,95800,56100,16247200,426100,218500,107100,98000,148200,58700,159500,70700,138500,89100,65000,29000,136500,66600,75500,17000,91500,55200,104800,109200,442400,106100,145200,78400,73400,102000,61400,61000,34900,50500,6643800,249600,233400,104300,635400,171500,503400,236800,271100,548400,229200,109700,1571500,2363300,68763700,2401700,1437200,411000,1043400,12830800,377700,360300,128300,98500,97000,101500,110400,253400,321200,633800,998500,3385900,354400,118100,128900,122300,131400,57200,48800,61500,139200,8913600,182220900,3347800,840500,1051400,584700,283500,207800,3405100,5503000,535700,322000,544700,281900,103137700,3894800,760500,471600,9276100,553200,1280500,445100,654700,239800,340400,191100,6254900,218500,289600,1090200,224900,302700,351800,171200,580900,226500,241700,558600,246700,18137900,8974200,1279300,1148300,715400,409300,388700,19789000,35456000,966400,271700,362200,1896700,395400,465600,6615800,959800,331200,214500,126100,221000,173000,312600,358100,176900,296600,115500,141900,308500,144700,172900,521400,58000,39334800,301223700,48619200,2934300,1541300,776200,249000,729700,586100,818900,582700,188900,163600,112500,262000,263300,434800,9343100,212000,367500,194000,13712000,933800,58456200,43870400,1719200,1079600,3727000,690200,388100,380600,220100,281400,179300,104800,4978300,209200,98900,574300,2869900],"yr":{"d":["2025-10-15","2026-01-02"],"o":[5.4,1.28],"h":[6.08,4.22],"l":[0.92,0.13],"c":[1.25,0.16],"v":[29523500,1298018400]}},"fy":[{"fy":"2022-12","sales":119728092.55402912,"op":6710962.397182706,"ni":5377632.148582954,"opm":5.61,"ocf":3992813.1341686957,"fcf":2674937.2949065557,"eqr":50.76,"roe":24.372891286459307,"per":null},{"fy":"2023-12","sales":105925784.62220055,"op":1618928.7104795817,"ni":1404740.0195117767,"opm":1.53,"ocf":5778675.427451177,"fcf":3753985.317150999,"eqr":45.67,"roe":6.135838704677968,"per":null},{"fy":"2024-12","sales":101661765.27368164,"op":1714451.772891336,"ni":1296869.7382955714,"opm":1.69,"ocf":1881038.4967577816,"fcf":1844685.7615509697,"eqr":63.38,"roe":7.7897468024613445,"per":null},{"fy":"2025-12","sales":94210727.7714132,"op":-2126579.997831135,"ni":-2726772.1701783966,"opm":-2.26,"ocf":-6094735.418867779,"fcf":-6139450.24250543,"eqr":69.03,"roe":-13.3548607737219,"per":null}],"extra":{"mcap":0.079212,"ev_ebitda":null,"fscore":3.0,"payout":null,"beta":0.529,"cagr":-7.68,"dy":0.0,"roe":-13.3548607737219,"opm":-2.26,"eqr":69.03,"per":-2.9,"pbr":0.39,"sec_per":25.91,"sec_pbr":2.47,"sec_roe":13.963348841328768,"sec_opm":10.135000000000002,"sec_eqr":46.26,"rank":"480.0","nsec":"713"},"kb":{"annual":[{"fy":"22/12期","fyEnd":"2022-12-31","fc":null,"disc":null,"rev":119.728,"op":6.711,"odp":7.282,"ni":5.378,"opm":0.05605205131631699,"ocf":3.993,"icf":-12.24,"fcf":8.119,"cash":1.411,"frcf":-8.247,"dps":0.0,"payout":0.0,"eps":0.13190832501234745},{"fy":"23/12期","fyEnd":"2023-12-31","fc":null,"disc":null,"rev":105.926,"op":1.619,"odp":2.295,"ni":1.405,"opm":0.015284255045975493,"ocf":5.779,"icf":-8.518,"fcf":3.447,"cash":2.054,"frcf":-2.7390000000000008,"dps":0.0,"payout":0.0,"eps":0.03447603949186354},{"fy":"24/12期","fyEnd":"2024-12-31","fc":null,"disc":null,"rev":101.662,"op":1.714,"odp":1.97,"ni":1.297,"opm":0.016859790285455725,"ocf":1.881,"icf":5.225,"fcf":-7.062,"cash":1.577,"frcf":7.106,"dps":0.16434578129947472,"payout":5.220952380952381,"eps":0.03147812301431019},{"fy":"25/12期","fyEnd":"2025-12-31","fc":null,"disc":null,"rev":94.211,"op":-2.127,"odp":-2.313,"ni":-2.727,"opm":-0.022576981456517816,"ocf":-6.095,"icf":-0.045,"fcf":5.016,"cash":0.472,"frcf":-6.14,"dps":0.0,"payout":null,"eps":-0.06295624602862038}],"fc":null,"quarters":[],"odpName":"税引前利益","holders":{"asof":"2026-09-30","filed":"2026-09-30","issued":49200000.0,"treasury":0,"holders":[["Geode Capital Management, LLC",388586,0.0086],["Virtu Financial LLC",126477,0.0028000000000000004],["Xtx Topco Ltd",53563,0.0012],["Stonex Group Inc.",40509,0.0009],["Jane Street Group, LLC",22422,0.0005],["HRT Financial LP",17090,0.0004],["Tower Research Capital LLC (TRC)",20000,0.0004],["UBS Group AG",6905,0.0002]]},"bs":[{"fy":"22/12","fyEnd":"2022-12-31","std":"US","ta":43.468,"tl":21.404,"na":22.064,"noCA":false,"cash":1.411,"recv":2.579,"inv":0.016,"oca":30.512,"ppe":6.659,"onca":2.291,"pay":0.227,"ocl":19.084,"ncl":2.093,"eq":22.064,"oeq":0.0},{"fy":"23/12","fyEnd":"2023-12-31","std":"US","ta":50.13,"tl":27.236,"na":22.894,"noCA":false,"cash":2.054,"recv":2.15,"inv":0.028,"oca":34.42,"ppe":8.313,"onca":3.165,"pay":1.769,"ocl":24.048,"ncl":1.419,"eq":22.894,"oeq":0.0},{"fy":"24/12","fyEnd":"2024-12-31","std":"US","ta":26.268,"tl":9.62,"na":16.648,"noCA":false,"cash":1.577,"recv":2.36,"inv":0.05,"oca":10.59,"ppe":7.988,"onca":3.703,"pay":1.44,"ocl":6.829,"ncl":1.351,"eq":16.648,"oeq":0.0},{"fy":"25/12","fyEnd":"2025-12-31","std":"US","ta":29.578,"tl":9.16,"na":20.418,"noCA":false,"cash":0.472,"recv":1.06,"inv":0.016,"oca":17.855,"ppe":7.762,"onca":2.413,"pay":0.232,"ocl":8.097,"ncl":0.831,"eq":20.418,"oeq":0.0}]},"srow":{"c":"SLGB","n":"Smart Logistics Global Limited","m":"NASDAQ","s":"資本財","d":"2026-12-24","p":0.161,"chg":9.52,"ts":-55,"tt":-11,"to":-10,"lv":{"atr":0.0232,"atrp":14.4,"mode":"dip","inB":0,"in":[0.1449,0.1589],"stopB":304,"stop":0.123,"t1":0.1775,"t1B":80,"t2":0.222,"t2B":27,"rr":0.9,"trail":0.1029,"trailB":7,"hot":0},"tc":[-1,-1,-0.55,-0.73,0.26,0.04,-0.24,1],"tr":[5.9,-27.5,-67.5,0,2.23,1,-1,-1,49.2,62,84,0.3,3.8,4.2,164],"te":[],"hp0":0.136,"hpk":0.000175175,"hp":[851,868,948,833,782,851,776,714,594,519,480,474,462,474,531,508,480,554,537,457,394,965,999,793,480,422,360,308,228,348,257,257,251,200,228,91,23,57,0,80,80,29,34,86,417,148,188,148,126,86,57,23,46,29,29,114,120,63,63,143],"hs":[-62,-61,-61,-59,-59,-61,-60,-55,-55,-56,-56,-56,-56,-56,-55,-63,-61,-62,-62,-57,-75,-56,-54,-52,-52,-54,-54,-55,-54,-56,-55,-56,-56,-55,-55,-54,-54,-55,-55,-56,-55,-57,-73,-57,-58,-56,-58,-59,-58,-57,-56,-55,-55,-55,-56,-56,-56,-54,-54,-55],"fs":32,"fc":[1,-1,-0.87,0.5,-0.33,-1],"fr":[-2.9,0.39,5,"PBR",-13.4,1,-2.3,-7.3,-7.7,1,69,4,3,-77.5,0,0,null],"ff":["赤字"],"fp":"2025-12-31","dv":44.2,"mc":13},"smeta":{"tw":{"hi52":0.25,"lv":0.25,"ma":0.15,"ichi":0.1,"macd":0.05,"rsi":0.05,"bb":0.05,"vol":0.1},"fw":{"val":0.55,"prof":0.1,"grow":0.05,"safe":0.1,"fs":0.1,"cash":0.1},"levels":{"t":[40,15,-15,-30],"f":[45,20,-5,-20],"tr":[50,20,-20,-50],"os":[70,35,-35,-70],"ad":[60,40,-40,-60]},"names":["良好","やや良好","中立","弱い","避ける"]},"jk":{"score":65.0,"ratio":null,"buy":null,"sell":null,"dbuy":null,"dsell":null,"days":null,"pl":null,"lend":null,"short":1.08,"sp":1.08,"si":53947.0,"sic":-94.2,"dtc":0.02,"inst":9.6,"ins":null,"judge":"好需給","memo":"空売りが少ない・買い戻しが進んだ","asof":"2026-11-30","flag":"","kind":""},"val":null,"shape":{"r":4,"k":4,"name":"下げ止まった？","s":-57.1,"q":10.7},"an":null,"co":{"cur":"ドル","ind":"Integrated Freight & Logistics","emp":{"emp":67.0},"peers":[["SLGB","Smart Logistics Global Limited",0.1,-2.9,0.39,-13.4,-2.3,0,null],["SFWL","Shengfeng Development Limited",0.3,2.4,0.22,9,3,0,null],["ELOG","Eastern International Ltd.",0.7,-64,4.85,-7.6,-2.3,0,null],["BTOC","Armlogi Holding Corp.",0,-0.2,0.53,-260.4,-11.6,0,null],["ATXG","Addentax Group Corp.",0,-1.1,0.22,-20.5,-28.5,0,null]],"rel":[],"rec":[]},"sn":null,"ai":{"asof":"2026-12-24","cur":"ドル","px":0.161,"liq":false,"n":3619,"h":{"1":[0.44,null,0.494,null,-0.113,0.107,-0.091,0.078,[-10,-6,-7],-0.004,-0.009],"5":[0.41,null,0.47,null,-0.254,0.228,-0.244,0.143,[-10,-6,3],-0.014,-0.059],"20":[0.37,null,0.442,null,-0.552,0.471,-0.436,0.185,[-10,-6,3],-0.043,-0.142],"60":[0.33,null,0.43,null,-1.009,0.835,-0.851,0.315,[-10,-6,-12],-0.093,-0.257]},"g":["勢い（1〜2週間）","直近の1日","1〜3か月の流れ","半年〜1年の流れ","高値・安値からの位置","値動きの荒さ","出来高","売買代金の大きさ","アナリストの変更","業種の勢い・ベータ","決算・割安さ","空売り"],"ref":[["空売りの増減（前回比）","需給","-35%",1]],"used":["アナリスト","業種・ベータ","決算","需給"],"bt":{"1":[0.5255,0.5192,0.5133,0.5077,0.4723,0.5133],"5":[0.5485,0.5274,0.5108,0.508,0.5108,0.5108],"20":[0.5608,0.5194,0.4998,0.4998,0.5045,0.4998],"60":[0.5652,0.5254,0.5023,0.5006,0.5011,0.5023]}},"gen":"2026-12-26 14:18"};</script>
+<script src="assets/one.js?v=202612261417"></script>
+<!--mobile-fix-spacer--><div class="mf-spacer" aria-hidden="true"></div><!--/mobile-fix-spacer--></body>
+</html>

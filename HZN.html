@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><!--chart-page:v1 明暗の切り替え・携帯の余白はこのページ自身が持つ（unify_theme_button.py・add_mobile_fix.py は触らない）-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HZN Bright Horizon Energy Corporation｜チャート</title>
+<script>(function(){var q=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=q&&q[1];if(!t)try{t=localStorage.getItem('fdb-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var F=false,f=function(){var c=document.documentElement.classList;c.toggle('m',F||innerWidth<=860);c.toggle('fr',F&&innerWidth>500);};f();addEventListener('resize',f);})();</script>
+<link rel="stylesheet" href="assets/chart.css?v=5fe5bac3"><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head><body>
+<div id="app">
+<header id="top">
+  <a id="home" href="./list.html" title="一覧へ" aria-label="一覧へ"><svg class="i" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <h1 id="ttl"><b>HZN</b> Bright Horizon Energy Corporation</h1>
+  <div class="sep"></div><div class="seg" id="tf"></div><button id="tfb"></button><div class="sep"></div>
+  <button id="ctb">ローソク足</button><button id="inb">指標</button><button class="gb" data-g="tr"></button><button class="gb" data-g="os"></button><button class="gb" data-g="sg"></button><button id="lnb">線</button>
+  <div class="sep w"></div><button id="lgb" class="w" title="値動きを比率でそろえた目盛り">対数</button>
+  <div class="sp"></div>
+  <button id="shot" class="w" title="チャートを画像で保存"><svg class="i" viewBox="0 0 20 20"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9H3z"/><circle cx="10" cy="10.7" r="2.8"/></svg></button>
+  <button id="thmb" title="明暗の切り替え" aria-label="明暗の切り替え"><svg class="i" viewBox="0 0 20 20"><path d="M16 11.8A6.6 6.6 0 0 1 8.2 4a6.6 6.6 0 1 0 7.8 7.8z"/></svg></button>
+  <a class="dash" href="./one/HZN.html" target="_top" title="シグナル・チャート・ファンダを1画面で">分析ダッシュボード</a><button id="sdb" title="銘柄の情報の表示／非表示" aria-label="銘柄の情報の表示／非表示"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M12.5 4v12"/></svg></button>
+</header>
+<nav id="tool" aria-label="線を引く">
+  <button data-t="cur" class="on" title="カーソル"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
+  <button data-t="line" title="トレンドライン（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M5 15L15 5"/><circle cx="4" cy="16" r="1.5"/><circle cx="16" cy="4" r="1.5"/></svg></button>
+  <button data-t="hl" title="水平線（1点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M2.5 10h5M12.5 10h5"/><circle cx="10" cy="10" r="1.8"/></svg></button>
+  <button data-t="fib" title="フィボナッチ（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14"/></svg></button>
+  <button data-t="ms" title="ものさし（2点の値幅と率）"><svg class="i" viewBox="0 0 20 20"><path d="M3 13.5L13.5 3 17 6.5 6.5 17zM6 10.5l1.7 1.7M8.5 8l1.7 1.7M11 5.5l1.7 1.7"/></svg></button>
+  <hr>
+  <button id="und" title="最後に引いた線を消す"><svg class="i" viewBox="0 0 20 20"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 0 1 0 9H8"/></svg></button>
+  <button id="clr" title="この銘柄の線をすべて消す"><svg class="i" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10.5h7.6L14.5 6"/></svg></button>
+</nav>
+<main id="main">
+  <div id="cw"><canvas id="cv"></canvas><div id="leg"></div><div id="hint" hidden></div><div id="msg">読み込み中…</div></div>
+  <div id="bot"><div class="seg" id="rg"></div><div class="st" id="st"></div></div>
+</main>
+<aside id="side" aria-label="銘柄の情報"><button id="sdx" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div id="det"></div><div class="st" id="state"></div><section class="biz" aria-label="会社概要"><p>米国のガス会社（公益）。従業員 2,795人。</p><a href="https://www.brighthorizonenergy.com" target="_blank" rel="noopener noreferrer"><b>公式サイト ↗</b><span>www.brighthorizonenergy.com</span></a></section><p id="dn"></p></aside>
+</div>
+<div class="pop" id="inp" hidden><div class="ih"><div class="it" id="itab"></div><button id="icl" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="is" id="iss"><div class="it" id="ist"><button data-st="label">札</button><button data-st="tri">三角</button></div><label><input type="checkbox" id="ivl">縦線も引く</label></div>
+<div class="is" id="ivs"><div class="it" id="ivm"><button data-m="v">出来高</button><button data-m="a">売買代金</button></div></div>
+<div id="ili"></div><details><summary>表示中の指標の計算方法</summary><div id="ino"></div></details>
+<div class="ifo"><button id="idf">初期設定に戻す</button><button id="iof">すべて外す</button></div></div><div class="pop" id="ctp" hidden></div><div class="pop" id="lnp" hidden></div><div class="pop" id="tfp" hidden></div>
+<script>
+const CODE="HZN",INFO={"nm": "Bright Horizon Energy Corporation", "mk": "NYSE", "sc": "公益"},US=true,KEY=US?"usChart":"kabuChart";
+const RAW=[["2026-10-19",76.63,76.85,75.88,76.4,1075100],["2026-10-20",76.75,77.87,76.71,77.53,1014600],["2026-10-21",78.0,78.66,77.47,78.55,1189500],["2026-10-22",78.69,79.65,78.52,79.31,1116400],["2026-10-23",78.99,79.86,78.46,79.41,1494600],["2026-10-26",79.68,80.29,79.08,80.2,1167700],["2026-10-27",80.21,81.96,79.94,81.75,1351000],["2026-10-28",81.75,81.86,80.21,80.79,1085700],["2026-10-29",81.51,81.93,80.75,81.46,946600],["2026-10-30",81.79,82.15,81.29,82.01,1327800],["2026-11-02",81.44,82.27,80.93,81.83,1222600],["2026-11-03",81.64,82.11,81.18,81.52,1530400],["2026-11-04",82.06,84.65,81.52,83.5,2564400],["2026-11-05",83.85,85.83,82.52,83.93,2004300],["2026-11-06",82.77,84.96,82.47,84.17,1454100],["2026-11-09",84.79,85.91,84.17,85.64,1128700],["2026-11-10",85.49,86.7,84.51,86.32,1372500],["2026-11-11",86.28,86.43,85.12,86.24,1264600],["2026-11-12",85.57,87.64,85.35,86.81,1568900],["2026-11-13",87.11,87.31,85.79,85.99,1458000],["2026-11-16",87.05,87.37,81.96,84.72,2888600],["2026-11-17",84.0,84.75,80.68,80.72,6491000],["2026-11-18",80.37,82.55,80.16,81.34,3267000],["2026-11-19",80.21,80.91,77.67,78.1,5008600],["2026-11-20",77.94,79.81,77.94,78.53,2386300],["2026-11-23",79.5,82.0,78.87,79.85,1872300],["2026-11-24",79.84,80.84,79.36,80.34,1745600],["2026-11-25",80.21,81.67,79.75,81.37,2417900],["2026-11-27",82.0,82.0,81.0,81.37,719900],["2026-11-30",81.68,81.68,79.7,79.84,1612700],["2026-12-01",81.0,81.47,79.04,81.36,1933700],["2026-12-02",81.42,81.84,80.51,80.73,1676500],["2026-12-03",80.42,81.87,79.87,81.44,1538700],["2026-12-04",81.98,82.12,80.65,80.92,1269500],["2026-12-07",81.28,81.74,79.11,79.53,1622100],["2026-12-08",78.8,79.21,78.16,78.72,1612500],["2026-12-09",78.21,78.86,77.71,78.59,1831200],["2026-12-10",78.1,78.37,76.97,77.15,1971800],["2026-12-11",77.39,77.73,75.78,77.45,18606800],["2026-12-14",77.6,78.49,76.33,76.51,3235900],["2026-12-15",76.92,77.79,75.22,75.57,2101500],["2026-12-16",75.29,76.34,74.53,75.87,2444600],["2026-12-17",76.24,77.05,75.61,76.02,4437100],["2026-12-18",75.84,77.07,75.84,75.98,3250700],["2026-12-21",75.63,76.61,74.32,76.32,2580400],["2026-12-22",75.56,76.82,75.56,76.43,1489900],["2026-12-23",76.78,76.78,76.22,76.3,1146000],["2026-12-24",76.48,76.69,76.23,76.69,495900]];
+const DATANOTE="";
+</script>
+<script src="intra/HZN.js?v=20261224898"></script>
+<script src="assets/chart.js?v=9ffa5aa9"></script></body></html>

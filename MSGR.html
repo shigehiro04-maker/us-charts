@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><!--chart-page:v1 明暗の切り替え・携帯の余白はこのページ自身が持つ（unify_theme_button.py・add_mobile_fix.py は触らない）-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MSGR MSG Rangers Corp.｜チャート</title>
+<script>(function(){var q=/[?&#]theme=(dark|light)/.exec(location.search+location.hash),t=q&&q[1];if(!t)try{t=localStorage.getItem('fdb-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);
+var F=false,f=function(){var c=document.documentElement.classList;c.toggle('m',F||innerWidth<=860);c.toggle('fr',F&&innerWidth>500);};f();addEventListener('resize',f);})();</script>
+<link rel="stylesheet" href="assets/chart.css?v=5fe5bac3"><!--site-icon:v4--><link rel="icon" type="image/svg+xml" href="/us-charts/icon-black.svg?v=3" media="(prefers-color-scheme: light)"><link rel="icon" type="image/svg+xml" href="/us-charts/icon-white.svg?v=3" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/us-charts/apple-touch-icon.png?v=4"><!--/site-icon--><!--pc-wide:v1--><style id="pc-wide">@media (min-width:1280px){body>.wrap,body>main,body>div.wrap{max-width:1680px!important}}</style><!--/pc-wide--></head><body>
+<div id="app">
+<header id="top">
+  <a id="home" href="./list.html" title="一覧へ" aria-label="一覧へ"><svg class="i" viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <h1 id="ttl"><b>MSGR</b> MSG Rangers Corp.</h1>
+  <div class="sep"></div><div class="seg" id="tf"></div><button id="tfb"></button><div class="sep"></div>
+  <button id="ctb">ローソク足</button><button id="inb">指標</button><button class="gb" data-g="tr"></button><button class="gb" data-g="os"></button><button class="gb" data-g="sg"></button><button id="lnb">線</button>
+  <div class="sep w"></div><button id="lgb" class="w" title="値動きを比率でそろえた目盛り">対数</button>
+  <div class="sp"></div>
+  <button id="shot" class="w" title="チャートを画像で保存"><svg class="i" viewBox="0 0 20 20"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9H3z"/><circle cx="10" cy="10.7" r="2.8"/></svg></button>
+  <button id="thmb" title="明暗の切り替え" aria-label="明暗の切り替え"><svg class="i" viewBox="0 0 20 20"><path d="M16 11.8A6.6 6.6 0 0 1 8.2 4a6.6 6.6 0 1 0 7.8 7.8z"/></svg></button>
+  <a class="dash" href="./one/MSGR.html" target="_top" title="シグナル・チャート・ファンダを1画面で">分析ダッシュボード</a><button id="sdb" title="銘柄の情報の表示／非表示" aria-label="銘柄の情報の表示／非表示"><svg class="i" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M12.5 4v12"/></svg></button>
+</header>
+<nav id="tool" aria-label="線を引く">
+  <button data-t="cur" class="on" title="カーソル"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button>
+  <button data-t="line" title="トレンドライン（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M5 15L15 5"/><circle cx="4" cy="16" r="1.5"/><circle cx="16" cy="4" r="1.5"/></svg></button>
+  <button data-t="hl" title="水平線（1点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M2.5 10h5M12.5 10h5"/><circle cx="10" cy="10" r="1.8"/></svg></button>
+  <button data-t="fib" title="フィボナッチ（2点をクリック）"><svg class="i" viewBox="0 0 20 20"><path d="M3 4h14M3 8h14M3 12h14M3 16h14"/></svg></button>
+  <button data-t="ms" title="ものさし（2点の値幅と率）"><svg class="i" viewBox="0 0 20 20"><path d="M3 13.5L13.5 3 17 6.5 6.5 17zM6 10.5l1.7 1.7M8.5 8l1.7 1.7M11 5.5l1.7 1.7"/></svg></button>
+  <hr>
+  <button id="und" title="最後に引いた線を消す"><svg class="i" viewBox="0 0 20 20"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 0 1 0 9H8"/></svg></button>
+  <button id="clr" title="この銘柄の線をすべて消す"><svg class="i" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10.5h7.6L14.5 6"/></svg></button>
+</nav>
+<main id="main">
+  <div id="cw"><canvas id="cv"></canvas><div id="leg"></div><div id="hint" hidden></div><div id="msg">読み込み中…</div></div>
+  <div id="bot"><div class="seg" id="rg"></div><div class="st" id="st"></div></div>
+</main>
+<aside id="side" aria-label="銘柄の情報"><button id="sdx" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div id="det"></div><div class="st" id="state"></div><section class="biz" aria-label="会社概要"><p>NHLニューヨーク・レンジャーズの会社。</p><a href="https://www.msgrangers.com" target="_blank" rel="noopener noreferrer"><b>公式サイト ↗</b><span>www.msgrangers.com</span></a></section><p id="dn"></p></aside>
+</div>
+<div class="pop" id="inp" hidden><div class="ih"><div class="it" id="itab"></div><button id="icl" aria-label="閉じる"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="is" id="iss"><div class="it" id="ist"><button data-st="label">札</button><button data-st="tri">三角</button></div><label><input type="checkbox" id="ivl">縦線も引く</label></div>
+<div class="is" id="ivs"><div class="it" id="ivm"><button data-m="v">出来高</button><button data-m="a">売買代金</button></div></div>
+<div id="ili"></div><details><summary>表示中の指標の計算方法</summary><div id="ino"></div></details>
+<div class="ifo"><button id="idf">初期設定に戻す</button><button id="iof">すべて外す</button></div></div><div class="pop" id="ctp" hidden></div><div class="pop" id="lnp" hidden></div><div class="pop" id="tfp" hidden></div>
+<script>
+const CODE="MSGR",INFO={"nm": "MSG Rangers Corp.", "mk": "NYSE", "sc": "通信サービス"},US=true,KEY=US?"usChart":"kabuChart";
+const RAW=[["2026-10-21",210.0,219.3,210.0,219.3,900],["2026-10-22",203.48,203.48,203.48,203.48,1000],["2026-10-23",190.0,190.0,190.0,190.0,200],["2026-10-26",190.0,190.0,190.0,190.0,0],["2026-10-27",176.0,194.15,176.0,177.61,391800],["2026-10-28",182.35,192.93,181.62,186.65,354500],["2026-10-29",193.73,218.5,193.0,217.0,260400],["2026-10-30",218.0,226.24,211.24,218.49,343300],["2026-11-02",214.12,222.14,209.84,217.53,222400],["2026-11-03",213.85,233.81,213.85,232.63,333800],["2026-11-04",233.0,244.0,220.21,229.12,300800],["2026-11-05",225.5,228.0,219.0,224.5,192300],["2026-11-06",230.34,248.0,224.51,240.8,167400],["2026-11-09",249.35,249.35,235.78,244.08,148800],["2026-11-10",240.97,245.76,225.03,230.57,134400],["2026-11-11",230.0,232.49,226.17,229.91,159100],["2026-11-12",228.5,233.0,227.15,230.15,90600],["2026-11-13",231.54,241.88,228.23,239.92,109700],["2026-11-16",245.59,255.0,240.16,251.0,267900],["2026-11-17",249.0,253.0,246.46,250.32,205000],["2026-11-18",248.46,254.0,247.03,247.84,176600],["2026-11-19",254.39,254.46,240.85,249.21,195900],["2026-11-20",250.74,262.46,246.43,254.55,226900],["2026-11-23",260.4,267.81,252.37,267.07,291200],["2026-11-24",270.0,286.39,265.5,284.39,227400],["2026-11-25",281.58,283.5,270.94,275.55,170300],["2026-11-27",281.29,281.73,268.94,270.93,55600],["2026-11-30",270.16,280.99,270.16,279.09,188200],["2026-12-01",274.03,286.78,270.77,283.03,170700],["2026-12-02",283.66,283.66,269.02,270.79,262400],["2026-12-03",268.85,273.35,259.49,271.2,224400],["2026-12-04",268.2,280.02,268.15,278.66,197400],["2026-12-07",278.94,291.98,278.9,291.81,171600],["2026-12-08",289.66,294.2,284.44,285.84,193400],["2026-12-09",291.58,295.23,285.04,288.99,232300],["2026-12-10",289.76,298.36,288.36,291.29,236000],["2026-12-11",290.93,297.56,284.12,296.52,1412900],["2026-12-14",287.98,292.57,274.61,276.66,485500],["2026-12-15",279.0,298.3,279.0,294.51,120400],["2026-12-16",296.1,303.26,289.73,302.31,140700],["2026-12-17",301.28,310.22,300.88,302.39,144700],["2026-12-18",302.72,310.71,296.47,298.06,237000],["2026-12-21",300.1,302.54,296.29,301.12,131100],["2026-12-22",303.04,310.04,302.88,306.92,109000],["2026-12-23",311.85,313.05,309.0,309.98,88800],["2026-12-24",307.89,312.69,307.77,312.38,66800]];
+const DATANOTE="";
+</script>
+<script src="intra/MSGR.js?v=20261224628"></script>
+<script src="assets/chart.js?v=9ffa5aa9"></script></body></html>
